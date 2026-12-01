@@ -3,1248 +3,391 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>رادار أوردرات الشغل (أداة المشرف)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#0b0f19">
+<title>رادار أوردرات الشغل</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg-color:#0b0f19;--bg-secondary:#131a26;--card-bg:#1a2332;
-  --text-color:#f3f4f6;--text-secondary:#b0b8c6;
-  --primary-neon:#00f2fe;--secondary-neon:#4facfe;--accent-purple:#7f00ff;
-  --danger-color:#ff4757;--success-color:#2ed573;--warning-color:#ffa502;
-}
+:root{--bg-color:#0b0f19;--bg-secondary:#131a26;--card-bg:#1a2332;--text-color:#f3f4f6;--text-secondary:#b0b8c6;--primary-neon:#00f2fe;--secondary-neon:#4facfe;--accent-purple:#7f00ff;--danger-color:#ff4757;--success-color:#2ed573;--warning-color:#ffa502}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{font-family:'Cairo','Inter',sans-serif;background:var(--bg-color);color:var(--text-color);min-height:100vh;
-  background-image:radial-gradient(circle at 85% -10%,rgba(127,0,255,.22),transparent 45%),radial-gradient(circle at 10% 110%,rgba(0,242,254,.14),transparent 45%);
-  background-attachment:fixed;line-height:1.7;padding-bottom:env(safe-area-inset-bottom,0)}
-.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
-
-/* Header */
-.main-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
-.main-header h1{font-size:1.3rem;font-weight:900;color:var(--primary-neon);text-shadow:0 0 14px rgba(0,242,254,.55);margin:0}
-h2{font-size:1.05rem;font-weight:700;margin-bottom:10px}
+body{font-family:'Cairo','Inter',sans-serif;background:var(--bg-color);color:var(--text-color);min-height:100vh;line-height:1.65;
+background-image:radial-gradient(circle at 90% -5%,rgba(127,0,255,.25),transparent 40%),radial-gradient(circle at 5% 105%,rgba(0,242,254,.16),transparent 42%),linear-gradient(rgba(79,172,254,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(79,172,254,.035) 1px,transparent 1px);background-size:auto,auto,32px 32px,32px 32px;background-attachment:fixed}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px calc(40px + env(safe-area-inset-bottom,0))}
 .hidden{display:none!important}
-
-/* Meals Switch */
-.meals{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg-secondary);padding:6px;border-radius:16px;border:1px solid rgba(79,172,254,.25);margin-bottom:16px}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top,0)) 0 10px;background:linear-gradient(var(--bg-color) 75%,transparent)}
+h1{font-size:1.15rem;font-weight:900;color:var(--primary-neon);text-shadow:0 0 14px rgba(0,242,254,.6)}
+h2{font-size:1rem;font-weight:700}
+.hr{display:flex;gap:6px;align-items:center}
+.badge{display:inline-block;padding:2px 11px;border-radius:99px;font-weight:700;font-size:.78rem;border:1px solid}
+.b-ok{color:var(--success-color);border-color:var(--success-color);background:rgba(46,213,115,.1)}
+.b-wait{color:var(--warning-color);border-color:var(--warning-color);background:rgba(255,165,2,.12)}
+.meals{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg-secondary);padding:5px;border-radius:16px;border:1px solid rgba(79,172,254,.25);margin-bottom:12px}
 .meals button{font:inherit;font-weight:700;padding:11px 6px;border:0;border-radius:12px;background:transparent;color:var(--text-secondary);cursor:pointer;transition:.25s}
 .meals button.on{background:linear-gradient(135deg,var(--primary-neon),var(--secondary-neon));color:#04121a;box-shadow:0 0 18px rgba(0,242,254,.5)}
-
-/* Cards */
-.card{background:rgba(26,35,50,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(0,242,254,.28);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 0 0 1px rgba(127,0,255,.08),0 8px 28px rgba(0,0,0,.35);transition:.3s}
-.muted{color:var(--text-secondary);font-size:.9rem}
-.empty{text-align:center;color:var(--text-secondary);padding:26px 8px}
-
-/* Inputs */
-label{display:block;font-weight:600;margin:12px 0 6px;font-size:.95rem}
-input[type=text],textarea{width:100%;font:inherit;color:var(--text-color);background:var(--bg-secondary);border:1px solid rgba(79,172,254,.35);border-radius:12px;padding:11px 13px;outline:none;transition:.25s}
-textarea{min-height:90px;resize:vertical}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:rgba(26,35,50,.8);border:1px solid rgba(79,172,254,.22);border-radius:14px;padding:8px 4px;text-align:center}
+.stat b{display:block;font-size:1.4rem;font-weight:900;color:var(--primary-neon);line-height:1.2}
+.stat span{font-size:.75rem;color:var(--text-secondary)}
+.card{background:rgba(26,35,50,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(0,242,254,.26);border-radius:18px;padding:15px;margin-bottom:13px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.sec{border-inline-start:4px solid var(--c,var(--primary-neon))}
+.sec h2{color:var(--c,var(--primary-neon));margin-bottom:6px}
+.empty{text-align:center;color:var(--text-secondary);padding:24px 8px}
+.muted{color:var(--text-secondary);font-size:.88rem}
+label{display:block;font-weight:600;margin:10px 0 5px;font-size:.92rem}
+input,textarea{width:100%;font:inherit;color:var(--text-color);background:var(--bg-secondary);border:1px solid rgba(79,172,254,.35);border-radius:12px;padding:10px 13px;outline:none;transition:.25s}
+textarea{min-height:92px;resize:vertical}
 input:focus,textarea:focus{border-color:var(--primary-neon);box-shadow:0 0 12px rgba(0,242,254,.4)}
-
-/* شريط الاختصارات المودرن الفخم */
-.shortcuts-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;background:rgba(19,26,38,.85);border:1px solid rgba(0,242,254,.2);border-radius:12px;padding:8px 12px;margin:8px 0 8px}
-.sc-tag{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:700;color:var(--text-secondary)}
-.sc-key{background:rgba(0,242,254,.15);color:var(--primary-neon);border:1px solid var(--primary-neon);padding:2px 7px;border-radius:6px;font-weight:900;font-size:.82rem;box-shadow:0 0 8px rgba(0,242,254,.3)}
-.sc-default{color:var(--warning-color);font-size:.78rem;font-weight:600;width:100%;text-align:center;margin-top:2px}
-
-/* شريط التنبيه الذهبي النيون لضمان دقة الإدخال */
-.tip-banner{background:rgba(255,165,2,.08);border:1px solid rgba(255,165,2,.35);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:.82rem;font-weight:700;color:var(--warning-color);text-align:center;box-shadow:0 0 10px rgba(255,165,2,.15)}
-
-/* Buttons */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.chip{font:inherit;font-weight:700;font-size:.8rem;border:1px solid rgba(0,242,254,.4);background:rgba(0,242,254,.08);color:var(--text-secondary);border-radius:10px;padding:3px 10px;cursor:pointer;transition:.2s}
+.chip b{color:var(--primary-neon);margin-inline-end:4px}
+.chip:hover{background:rgba(0,242,254,.2)}
+.hint{font-size:.78rem;color:var(--warning-color);margin-top:6px}
+#preview{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pv{font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:99px;background:rgba(46,213,115,.12);border:1px solid rgba(46,213,115,.45);color:#b9f5d0}
+.pv.low{background:rgba(255,165,2,.14);border-color:var(--warning-color);color:#ffd9a0}
+.pv.bad{background:rgba(255,71,87,.14);border-color:var(--danger-color);color:#ffc6cb}
 .btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 14px;cursor:pointer;color:#04121a;background:linear-gradient(135deg,var(--primary-neon),var(--secondary-neon));transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn:hover{transform:translateY(-2px);box-shadow:0 0 18px rgba(0,242,254,.6)}
-.btn:active{transform:translateY(0)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 18px rgba(0,242,254,.55)}
 .btn:disabled{opacity:.5;pointer-events:none}
 .btn.ghost{background:transparent;color:var(--text-color);border:1px solid rgba(79,172,254,.45)}
 .btn.danger{background:transparent;color:var(--danger-color);border:1px solid var(--danger-color)}
-.btn.danger-filled{background:var(--danger-color);color:#fff}
-.btn.danger-filled:hover{box-shadow:0 0 16px rgba(255,71,87,.6)}
-.btn.ok{background:linear-gradient(135deg,var(--success-color),#26d0a0);color:#04121a}
-.btn.warn{background:linear-gradient(135deg,var(--warning-color),#ffc048);color:#04121a}
-
-.card-actions{display:flex;align-items:center;gap:4px}
-.btn-icon{background:transparent;border:none;font-size:1.05rem;cursor:pointer;padding:4px 6px;border-radius:8px;transition:.2s}
-.btn-icon:hover{background:rgba(255,255,255,.1)}
-.btn-icon.del:hover{background:rgba(255,71,87,.2)}
-
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.row>.btn{flex:1 1 140px}
-.badge{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:700;font-size:.85rem;border:1px solid}
-.badge.open{color:var(--success-color);border-color:var(--success-color);background:rgba(46,213,115,.1)}
-.badge.closed{color:var(--warning-color);border-color:var(--warning-color);background:rgba(255,165,2,.15)}
-.badge.done{color:var(--success-color);border-color:var(--success-color);background:rgba(46,213,115,.2);font-size:.8rem}
-.badge.wait{color:var(--warning-color);border-color:var(--warning-color);background:rgba(255,165,2,.2);font-size:.8rem}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-
-/* Tabs */
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:16px 0 14px}
-.tabs button{font:inherit;font-weight:700;padding:11px 4px;border-radius:12px;border:1px solid rgba(127,0,255,.5);background:var(--bg-secondary);color:var(--text-secondary);cursor:pointer;transition:.2s;font-size:.85rem}
+.btn.ok{background:linear-gradient(135deg,var(--success-color),#26d0a0)}
+.btn.warn{background:linear-gradient(135deg,var(--warning-color),#ffc048)}
+.btn.sm{padding:6px 11px;font-size:.82rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row>.btn{flex:1 1 130px}
+.ic{background:transparent;border:0;font-size:1.05rem;cursor:pointer;padding:4px 6px;border-radius:8px}.ic:hover{background:rgba(255,255,255,.1)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 12px}
+.tabs button{font:inherit;font-weight:700;font-size:.85rem;padding:10px 4px;border-radius:12px;border:1px solid rgba(127,0,255,.5);background:var(--bg-secondary);color:var(--text-secondary);cursor:pointer;transition:.2s}
 .tabs button.on{background:linear-gradient(135deg,var(--accent-purple),var(--secondary-neon));color:#fff;box-shadow:0 0 16px rgba(127,0,255,.5)}
-
-/* Lists & Summaries */
-.agg{list-style:none}
-.agg li{display:flex;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px dashed rgba(176,184,198,.2)}
-.agg li:last-child{border:0}
-.agg b{color:var(--primary-neon);white-space:nowrap}
-
-.alert-dup{background:rgba(255,71,87,.15);border:1px solid var(--danger-color);border-radius:12px;padding:12px;margin-bottom:14px;color:#ffd5d9;font-size:.9rem}
-.alert-dup b{color:var(--danger-color)}
-
-/* Worker Cards */
-.wcard{transition:opacity .15s ease, transform .15s ease}
-.wcard.fade{opacity:0;transform:scale(0.92);pointer-events:none}
-.name{font-weight:900;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center}
-.items{background:var(--bg-secondary);border-radius:10px;padding:9px 12px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
-.pays{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.pill{font:inherit;font-weight:600;padding:8px 4px;border-radius:10px;border:1px solid rgba(79,172,254,.35);background:var(--bg-secondary);color:var(--text-secondary);cursor:pointer;transition:.2s;font-size:.85rem}
+.agg{list-style:none}.agg li{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px dashed rgba(176,184,198,.2)}.agg li:last-child{border:0}
+.agg b{color:var(--c,var(--primary-neon));white-space:nowrap}
+.alert{background:rgba(255,71,87,.13);border:1px solid var(--danger-color);border-radius:12px;padding:11px;margin-bottom:12px;font-size:.88rem;color:#ffd5d9}
+.alert.w{background:rgba(255,165,2,.1);border-color:var(--warning-color);color:#ffe7c2}
+.name{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;font-size:1.05rem}
+.items{background:var(--bg-secondary);border-radius:10px;padding:8px 12px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.wcard{transition:opacity .2s,transform .2s}.wcard.fade{opacity:0;transform:translateX(40px) scale(.94);pointer-events:none}
+.pays{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
+.pill{font:inherit;font-weight:600;font-size:.85rem;padding:8px 4px;border-radius:10px;border:1px solid rgba(79,172,254,.35);background:var(--bg-secondary);color:var(--text-secondary);cursor:pointer}
 .pill.on{border-color:var(--primary-neon);color:var(--primary-neon);background:rgba(0,242,254,.1)}
-.counter{text-align:center;font-weight:700;color:var(--warning-color);margin-bottom:12px}
-.party{text-align:center;border-color:var(--success-color);box-shadow:0 0 28px rgba(46,213,115,.4);font-size:1.15rem;font-weight:900;padding:28px 14px}
-
-/* Modal */
-.modal{position:fixed;inset:0;background:rgba(5,8,14,.78);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
-.modal .box{background:var(--card-bg);border:1px solid var(--primary-neon);border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:18px;box-shadow:0 0 28px rgba(0,242,254,.35)}
+.bar{height:8px;border-radius:9px;background:var(--bg-secondary);overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--success-color),var(--primary-neon));transition:width .4s}
+.party{text-align:center;border-color:var(--success-color);box-shadow:0 0 28px rgba(46,213,115,.4);font-size:1.1rem;font-weight:900;padding:26px 12px}
+.modal{position:fixed;inset:0;background:rgba(5,8,14,.8);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.modal .box{background:var(--card-bg);border:1px solid var(--primary-neon);border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:16px;box-shadow:0 0 28px rgba(0,242,254,.35)}
 @media(min-width:600px){.modal{align-items:center}.modal .box{border-radius:20px}}
-.sheet-row{padding:9px 0;border-bottom:1px dashed rgba(176,184,198,.2)}
-.sheet-row .ok-t{color:var(--success-color)}.sheet-row .wait-t{color:var(--warning-color)}
-
-/* Toast */
-#toasts{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
-.toast{background:var(--card-bg);border:1px solid var(--success-color);border-radius:14px;padding:11px 14px;font-weight:700;text-align:center;box-shadow:0 0 18px rgba(46,213,115,.4);animation:tin .3s;transition:.4s}
-.toast.error{border-color:var(--danger-color);box-shadow:0 0 18px rgba(255,71,87,.4)}
-.toast.info{border-color:var(--secondary-neon);box-shadow:0 0 18px rgba(79,172,254,.4)}
-.toast.out{opacity:0;transform:translateY(-12px)}
-@keyframes tin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.sr{padding:8px 0;border-bottom:1px dashed rgba(176,184,198,.2)}
+#toasts{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{background:var(--card-bg);border:1px solid var(--success-color);border-radius:14px;padding:10px 14px;font-weight:700;text-align:center;box-shadow:0 0 18px rgba(46,213,115,.4);transition:.4s}
+.toast.error{border-color:var(--danger-color);box-shadow:0 0 18px rgba(255,71,87,.4)}.toast.info{border-color:var(--secondary-neon);box-shadow:0 0 18px rgba(79,172,254,.4)}.toast.out{opacity:0;transform:translateY(-12px)}
+button:focus-visible{outline:2px solid var(--primary-neon);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="toasts" aria-live="polite"></div>
 <div class="wrap">
-  
-  <header class="main-header">
-    <h1>📡 رادار أوردرات الشغل</h1>
-    <span id="syncBadge" class="badge open" title="حالة الاتصال السحابي">✅ متزامن</span>
-  </header>
+<header>
+  <h1>📡 رادار أوردرات الشغل</h1>
+  <div class="hr"><span id="sync" class="badge b-ok">✅ متزامن</span><button class="btn ghost sm" id="linkBtn" type="button" title="انسخ رابط أوردرك لتفتحه من أي جهاز">🔗 رابطي</button></div>
+</header>
 
-  <!-- تنبيه الأوردر القديم بدون كلاس hidden المسبب للتعارض -->
-  <div id="oldOrderBanner" class="alert-dup" style="border-color:var(--warning-color); color:#fff; display:none;">
-    <span>⚠️ الأوردر المعروض مسجل من يوم سابق. هل تريد بدء أوردر جديد؟</span>
-    <button class="btn warn" id="btnOldOrderReset" style="padding:4px 10px; margin-inline-start:8px; font-size:.8rem;">نعم، ابدأ جديد</button>
+<div class="meals"><button data-meal="breakfast">🥪 أوردر الفطار</button><button data-meal="dinner">🍔 أوردر العشاء / الغداء</button></div>
+<div class="stats"><div class="stat"><b id="sN">0</b><span>موظفين</span></div><div class="stat"><b id="sD">0</b><span>استلموا</span></div><div class="stat"><b id="sL">0</b><span>متبقي</span></div></div>
+
+<div id="oldBanner" class="alert w hidden">⚠️ الأوردر المعروض من يوم سابق. <button class="btn warn sm" id="oldBtn" type="button">ابدأ أوردر جديد</button></div>
+
+<div class="card" id="formCard">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="fTitle">➕ تسجيل طلب موظف</h2><span id="cnt" class="badge b-ok"></span></div>
+  <label for="fName">اسم الموظف</label>
+  <input id="fName" maxlength="60" placeholder="مثال: أحمد فتحي" autocomplete="off">
+  <label for="fDet">تفاصيل الطلب</label>
+  <div class="chips">
+    <button class="chip" type="button" data-ins="س "><b>س</b>سندوتش</button><button class="chip" type="button" data-ins="ع "><b>ع</b>علبة</button><button class="chip" type="button" data-ins="ر "><b>ر</b>رغيف</button><button class="chip" type="button" data-ins="د "><b>د</b>عدد</button><button class="chip" type="button" data-ins="ج "><b>ج</b>جنيه</button><button class="chip" type="button" data-ins=" + "><b>+</b>صنف جديد</button>
   </div>
-
-  <!-- تبديل الوجبة -->
-  <div class="meals" role="tablist">
-    <button id="mb-breakfast" data-meal="breakfast">🥪 أوردر الفطار</button>
-    <button id="mb-dinner" data-meal="dinner">🍔 أوردر العشاء / الغداء</button>
-  </div>
-
-  <!-- كارت تسجيل الطلب -->
-  <div class="card" id="formCard">
-    <div class="top">
-      <h2 id="formTitle">➕ تسجيل طلب موظف</h2>
-      <span id="orderCountBadge" class="badge open">0 موظفين</span>
-    </div>
-
-    <label for="fName">اسم الموظف</label>
-    <input type="text" id="fName" placeholder="مثال: أحمد فتحي" maxlength="60">
-
-    <!-- شريط الاختصارات المودرن الفخم -->
-    <div class="shortcuts-bar" id="shortcutsBar">
-      <div class="sc-tag"><span class="sc-key">س</span> سندوتش</div>
-      <div class="sc-tag"><span class="sc-key">ع</span> علبة</div>
-      <div class="sc-tag"><span class="sc-key">د</span> عدد</div>
-      <div class="sc-tag"><span class="sc-key">ر</span> رغيف</div>
-      <div class="sc-tag"><span class="sc-key">ج</span> جنيه</div>
-      <div class="sc-default">⚡ بدون حرف = يُحسب بالجنيه تلقائياً</div>
-    </div>
-
-    <!-- شريط التنبيه الذهبي النيون لضمان دقة الإدخال -->
-    <div class="tip-banner">
-      💡 لضمان دقة الحساب 100%: افصل بين الأصناف بـ (+) أو (-) بمسافات حواليها أو (و) أو سطر جديد
-    </div>
-
-    <label for="fDetails" id="lblDetails">تفاصيل الطلب بالكامل</label>
-    <textarea id="fDetails" placeholder="اكتب براحتك: 2 س فول + 1 ع مسقعة + 10 ر عيش + 50 عيش + 1 شيبسي ب 10 + 2 معسل + 1/2 فرخة"></textarea>
-
-    <div class="row" style="margin-top:14px">
-      <button class="btn ok" id="savePersonBtn" type="button" style="width:100%; padding:13px;">💾 حفظ الطلب</button>
-    </div>
-  </div>
-
-  <!-- التبويبات الثلاثة -->
-  <div class="tabs">
-    <button id="tb-cashier" data-tab="cashier" class="on">جمع الطلبات 📊</button>
-    <button id="tb-deliver" data-tab="deliver">وقت التوزيع 📦</button>
-    <button id="tb-all" data-tab="all">كل الأوردرات 📋</button>
-  </div>
-
-  <!-- 1. جمع وفرز الطلبات -->
-  <div id="paneCashier">
-    <div style="text-align:center; margin-bottom:14px;">
-      <button class="btn warn" id="btnCalculateSummary" type="button" style="width:100%; padding:14px; font-size:1.05rem;">
-        ⚡ اضغط لتجميع وفرز كل الطلبات الآن
-      </button>
-    </div>
-
-    <div id="dupAlertContainer"></div>
-    <div id="summaryResultsContainer">
-      <div class="card empty">اضغط على الزرار بالأعلى لفرز طلبات المطاعم والمحلات تلقائياً.</div>
-    </div>
-  </div>
-
-  <!-- 2. وقت التوزيع -->
-  <div id="paneDeliver" class="hidden"></div>
-
-  <!-- 3. كل الأوردرات والتعديل -->
-  <div id="paneAll" class="hidden"></div>
-
-  <!-- الأزرار السفلية مع زر نسخ رابط أوردري للمزامنة من أي جهاز -->
-  <div class="row" style="margin-top:14px">
-    <button class="btn ghost" id="shareMyLinkBtn" type="button" style="flex:1">🔗 رابط أوردري</button>
-    <button class="btn ghost" id="sheetBtn" type="button" style="flex:1">📜 ورقة الأوردر (24س)</button>
-    <button class="btn danger" id="resetBtnBottom" type="button" style="flex:1">🗑️ أوردر جديد</button>
-  </div>
+  <textarea id="fDet" style="margin-top:8px" placeholder="2 س فول + 1 ع مسقعة + 10 ر عيش + 50 عيش + 1 شيبسي ب 10 + 1/2 فرخة"></textarea>
+  <div class="hint">⚡ بدون حرف = جنيه. افصل بـ + أو و أو سطر جديد أو (-) بمسافات حواليها.</div>
+  <div id="preview"></div>
+  <div class="row"><button class="btn ok" id="saveBtn" type="button" style="flex:3;padding:13px">💾 حفظ الطلب</button><button class="btn ghost hidden" id="cancelBtn" type="button">إلغاء التعديل</button></div>
 </div>
 
-<!-- Modal الأرشيف مع زر الحذف المحمي برقم سري خفي -->
-<div class="modal hidden" id="mSheet"><div class="box">
-  <div class="top">
-    <h2>📜 ورقة الأوردر والسجل</h2>
-    <button class="btn btn-icon del" data-close style="font-size:1.2rem;">✖</button>
-  </div>
-  
-  <div id="sheetBody"></div>
+<div class="tabs"><button data-tab="cashier" class="on">جمع الطلبات 📊</button><button data-tab="deliver">وقت التوزيع 📦</button><button data-tab="all">كل الأوردرات 📋</button></div>
+<div id="paneCashier"></div><div id="paneDeliver" class="hidden"></div><div id="paneAll" class="hidden"></div>
 
-  <div class="row" style="margin-top:16px">
-    <button class="btn danger-filled" id="deleteArchiveBtn" type="button" style="flex:2">🗑️ حذف السجل نهائياً</button>
-    <button class="btn ghost" data-close type="button" style="flex:1">إغلاق</button>
-  </div>
+<div class="row" style="margin-top:6px"><button class="btn ghost" id="sheetBtn" type="button" style="flex:2">📜 ورقة الأوردر (24 ساعة)</button><button class="btn danger" id="resetBtn" type="button">🗑️ أوردر جديد</button></div>
+</div>
+
+<div class="modal hidden" id="mSheet"><div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2>📜 ورقة الأوردر والسجل</h2><button class="ic" data-close type="button">✖</button></div>
+  <div id="sheetBody"></div>
+  <div class="row"><button class="btn danger" id="delArch" type="button" style="flex:2">🗑️ حذف السجل نهائياً</button><button class="btn ghost" data-close type="button">إغلاق</button></div>
 </div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
-const firebaseConfig = {
-  apiKey: "AIzaSyBfOJPkWbmcJ6s29bDNysr-H0Kx-Js3Gy0",
-  authDomain: "am--rewards.firebaseapp.com",
-  databaseURL: "https://am--rewards-default-rtdb.firebaseio.com",
-  projectId: "am--rewards",
-  storageBucket: "am--rewards.firebasestorage.app",
-  messagingSenderId: "744783579735",
-  appId: "1:744783579735:web:45e00de9998893bbc9b112"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
-
-// تفعيل ميزة حفظ البيانات محلياً لمنع فقدان البيانات المعلقة
-db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
-
-/* ---------- توليد وعزل هوية المشرف ومشاركتها عبر الرابط ---------- */
-let supervisorId = null;
-try { 
-  supervisorId = new URLSearchParams(location.search).get('id') || localStorage.getItem('radar_supervisor_id'); 
-} catch(e){}
-if (!supervisorId) {
-  supervisorId = (typeof crypto !== 'undefined' && crypto.randomUUID 
-    ? crypto.randomUUID() 
-    : 'sup_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+/*LOGIC*/
+const AR='٠١٢٣٤٥٦٧٨٩',FA='۰۱۲۳۴۵۶۷۸۹';
+const toEn=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace(/٫/g,'.');
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('en-US');
+function clean(s){
+  let c=s.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ـ/g,'').replace(/\s+/g,' ').trim();
+  c=c.split(' ').map(w=>w.replace(/^ال(?=.{3,})/,'')).join(' ');
+  const M={'فطيره':'فطير','فطاير':'فطير','بيضات':'بيض','بيضه':'بيض','سيبسي':'شيبسي','شيبس':'شيبسي','كنز':'كانز','طعميه':'طعمية','مسقعه':'مسقعة','فرخه':'فرخة'};
+  return M[c]||c;
 }
-try { localStorage.setItem('radar_supervisor_id', supervisorId); } catch(e){}
+const keyOf=s=>clean(s).toLowerCase();
+const D=s=>s.split('|').map(clean);
+const SM=D('شيبسي|تايجر|شيتوس|دوريتوس|كاراتيه|بيبيتو|بيبسي|كولا|كوكاكولا|سفن|سبرايت|شويبس|ميرندا|فانتا|كانز|فيوري|صودا|عصير|جهينه|بيتي|لبن|حليب|زبادي|رايب|جبنه|رومي|فيتا|شيدر|موزاريلا|قريش|كيري|تونه|سردين|لانشون|نسكافيه|كوفي ميكس|شاي|قهوه|سكر|مياه|ميه معدنيه|مناديل|ولاعه|كبريت|معسل|سلوم|قص|فحم|شيشه|مباسم|بسكوت|شيكولاته|شوكولاته|ويفر|مولتو|هوهوز|علكه|لبان|سجاير|lm|كليوباترا|ميريت|مارلبورو|ونستون');
+const BK=D('فطير|فطيره|مشلتت|قشطه|عسل|مش|باتيه|كرواسون|بوريك|قرص|سميط|فينو|كيك|كب كيك|سابليه');
+const BF=D('فول|طعميه|فلافل|بطاطس|بتنجان|باذنجان|مسقعه|بابا غنوج|بيض|اومليت|شكشوكه|عجه|سلطه|طحينه|ميه سلطه|مخلل|طرشي|عيش|شامي|بانيه');
+const KO=D('كشري|طاجن|دقه|تقليه|صلصه|عيش توست|محمص|ارز بلبن|رز بلبن|مهلبيه|ام علي');
+const SY=D('شاورما|كريب|بروست|بروستد|فته|توميه|كول سلو|زنجر|كرانشي|فاهيتا|مكس جبن');
+const GR=D('حواوشي|كفته|كباب|طرب|سجق|كبده|صدر|ورك|مشوي|مشويه|فراخ|فرخه|شيش|طاووق|ميكس جريل|عيش|شامي|سلطه|طحينه|مخلل|طرشي|ميه سلطه');
+const inDict=(c,d)=>d.some(w=>w.length<=3?(' '+c+' ').includes(' '+w+' '):c.includes(w));
 
-const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MEALS = {
-  breakfast: {label:'الفطار', icon:'🥪', doc:'active_breakfast'},
-  dinner:    {label:'العشاء / الغداء', icon:'🍔', doc:'active_dinner'}
-};
-let meal = 'breakfast', unsub = null, tab = 'cashier';
-let state = {items:[]};
-const payChoice = {}; 
-let editingId = null;
-let isSummaryCalculated = false;
-
-/* ---------- القواميس وقواعد المطابقة النظيفة ---------- */
-const SUPERMARKET_DICT = [
-  'شيبسي', 'تايجر', 'شيتوس', 'دوريتوس', 'كاراتيه', 'بيبيتو', 'شيبس', 'سيبسي',
-  'بيبسي', 'كولا', 'كوكاكولا', 'سفن', 'سبرايت', 'شويبس', 'ميرندا', 'فانتا', 'سبيروسباتس', 'كانز', 'كنز', 'فيوري', 'صودا',
-  'عصير', 'جهينه', 'جهينة', 'بيتي', 'لبن', 'حليب', 'زبادي', 'رايب',
-  'جبنه', 'جبنة', 'رومي', 'فيتا', 'اسطنبولي', 'شيدر', 'موزاريلا', 'براميلي', 'قريش', 'كيري', 'طعمة',
-  'تونة', 'تونه', 'سردين', 'بلوبيف', 'لانشون', 'حلواني',
-  'نسكافيه', 'كوفي ميكس', 'شاي', 'قهوة', 'سكر', 'مياه', 'ميه معدنيه', 'ميه معدنية',
-  'امير', 'انبوبة امير', 'سوبر جلو', 'مناديل', 'ولاعه', 'كبريت',
-  'معسل', 'سلوم', 'قص', 'فحم', 'شيشة', 'شيشه', 'مباسم',
-  'بسكوت', 'شيكولاته', 'شوكولاته', 'ويفر', 'بان كيك', 'مولتو', 'هوهوز', 'توينكيز',
-  'علكه', 'لبان', 'سمارة', 'سماره', 'كلوريتس', 'تريتس', 'تشكلتس',
-  'سجاير', 'lm', 'كليوباترا', 'ميريت', 'مارلبورو', 'ونستون', 'بوكس'
-];
-
-const BAKERY_DICT = [
-  'فطير', 'فطيرة', 'فطيره', 'فطاير', 'مشلتت', 'قشطة', 'قشطه', 'عسل', 'مش', 'جبنة قديمة', 'جبنه قديمه',
-  'باتيه', 'كرواسون', 'بوريك', 'قرص', 'قرصة', 'سميط', 'عيش سن', 'فينو', 'عيش فينو', 'كيك', 'كب كيك', 'باتون ساليه', 'سابليه'
-];
-
-const RESTAURANT_BF_DICT = [
-  'فول', 'طعمية', 'طعميه', 'فلافل', 'بطاطس', 'بتنجان', 'باذنجان', 'مسقعة', 'مسقعه', 'بابا غنوج',
-  'بيض', 'بيضة', 'بيضه', 'بيضات', 'اومليت', 'شكشوكة', 'شكشوكه', 'عجة', 'عجه',
-  'سلطة', 'سلطه', 'طحينة', 'طحينه', 'مية سلطة', 'ميه سلطه', 'ميه سلطة', 'مية سلطه',
-  'مخلل', 'طرشي', 'عيش', 'عيش بلدي', 'شامي', 'عيش شامي', 'بانيه', 'بطاطس بانيه'
-];
-
-const KOSHARY_DICT = ['كشري', 'طاجن', 'دقة', 'دقه', 'تقلية', 'تقليه', 'صلصة', 'صلصه', 'عيش توست', 'محمص', 'ارز بلبن', 'رز بلبن', 'مهلبية', 'مهلبيه', 'ام علي', 'أم علي'];
-const SYRIAN_DICT = ['شاورما', 'كريب', 'بروست', 'بروستد', 'فته', 'فتة', 'تومية', 'توميه', 'كول سلو', 'زنجر', 'كرانشي', 'بانيه', 'فاهيتا', 'مكس جبن', 'بطاطس سوري'];
-const GRILL_DICT = [
-  'حواوشي', 'كفتة', 'كفته', 'كباب', 'طرب', 'سجق', 'كبدة', 'كبده', 'صدر', 'ورك', 'مشوي', 'مشويه', 'فراخ', 'فرخة', 'فرخه', 'شيش', 'طاووق', 'ميكس جريل',
-  'عيش', 'عيش بلدي', 'شامي', 'عيش شامي', 'سلطة', 'سلطه', 'طحينة', 'طحينه', 'مخلل', 'طرشي', 'مية سلطة', 'ميه سلطه'
-];
-
-const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
-const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
-const toEn = s => String(s)
-  .replace(/[٠-٩]/g, d => AR_DIGITS.indexOf(d))
-  .replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d))
-  .replace(/٫/g,'.');
-
-/* تنظيف وتوحيد الأسماء وإزالة الـ التعريفية */
-function cleanItemName(s){
-  let clean = s.replace(/[أإآ]/g,'ا')
-               .replace(/ى/g,'ي')
-               .replace(/ة/g,'ه')
-               .replace(/ـ/g,'')
-               .replace(/\s+/g,' ')
-               .trim();
-
-  clean = clean.split(' ').map(w => w.replace(/^ال(?=.{3,})/, '')).join(' ');
-
-  if (clean === 'فطيره' || clean === 'فطاير') clean = 'فطير';
-  if (clean === 'بيضات' || clean === 'بيضه' || clean === 'بيضة') clean = 'بيض';
-  if (clean === 'سيبسي' || clean === 'شيبس') clean = 'شيبسي';
-  if (clean === 'كنز') clean = 'كانز';
-  if (clean === 'طعميه') clean = 'طعمية';
-  if (clean === 'مسقعه') clean = 'مسقعة';
-  return clean;
+function smartSplit(t){
+  let n=toEn(t).replace(/\r\n/g,'\n');
+  n=n.replace(/(^|[ \t])ب\u0640*[ \t]*(\d+)/gm,'$1ب$2');
+  n=n.replace(/\s+[-–—]\s+/g,'\n');
+  n=n.replace(/(?:^|\n|\s)و(\d+)/g,'\n$1');
+  n=n.replace(/(\d+(?:\/\d+)?)\s*([أ-يa-zA-Z])/g,'$1 $2');
+  n=n.replace(/[\+_\u060C\u061B;,]+/g,'\n');
+  n=n.replace(/\s+و\s+/g,'\n');
+  n=n.replace(/(?:^|\n|\s)و(كنز|كانز|شيبسي|سيبسي|فول|طعمية|طعميه|بيض|بطاطس|مسقعة|مسقعه|بتنجان|باذنجان|سجاير|عسل|معسل|فحم|فطير|جبنة|جبنه|لانشون|نسكافيه)/g,'\n$1');
+  n=n.replace(/([^\d\n])\s+(\d+)/g,'$1\n$2');
+  return n.split('\n').map(s=>s.trim()).filter(Boolean);
 }
-
-const keyOf = s => cleanItemName(s).toLowerCase();
-
-/* تطبيع جميع القواميس عند الإقلاع */
-[SUPERMARKET_DICT, BAKERY_DICT, RESTAURANT_BF_DICT, KOSHARY_DICT, SYRIAN_DICT, GRILL_DICT].forEach(d => {
-  for (let i = 0; i < d.length; i++) d[i] = cleanItemName(d[i]);
-});
-
-const inDict = (cleanText, dict) => dict.some(w => {
-  if (w.length <= 3) {
-    return (' ' + cleanText + ' ').includes(' ' + w + ' ');
+const UNITS={count:'د|عدد|x',loaf:'ر|رغيف|ارغفة|أرغفة',sand:'س|سندوتش|ساندوتش|سندوتشات',box:'ع|علبه|علبة|علب',money:'ج|جنيه|جنية'};
+function parse(seg,bf){
+  seg=toEn(seg).trim(); if(!seg)return null;
+  const orig=seg;
+  seg=seg.replace(/^(\d+)\/(\d+)\s*/,(m,a,b)=>(+a/+b)+' ').replace(/^نص\s+/,'0.5 ').replace(/^ربع\s+/,'0.25 ');
+  let pn='',m=seg.match(/^(.*?)\s+ب\u0640*(\d+(?:\.\d+)?)\s*(?:جنيه|جنية|ج)?$/);
+  if(m&&m[1].trim()){seg=m[1].trim();pn=' (فئة '+m[2]+' جنيه)';}
+  seg=seg.replace(/\s+ب\u0640*$/,'').replace(/(^|\s)(?:كيس|اكياس|أكياس)(?=\s|$)/g,' ').replace(/\s+/g,' ').trim().replace(/^و\s*/,'');
+  let q=1,u='',rest=seg;
+  const lm=seg.match(/^ب\u0640*(\d+(?:\.\d+)?)\s+(.*)$/);
+  if(lm){u='money';q=+lm[1];rest=lm[2].trim();}
+  else{const n=seg.match(/^(\d+(?:\.\d+)?)\s*(.*)$/);if(n){q=+n[1];rest=n[2].trim();}}
+  if(!u)for(const k in UNITS){const r=rest.match(new RegExp('^(?:'+UNITS[k]+')(?:\\s+(.*))?$','i'));if(r){u=k;rest=(r[1]||'').trim();break;}}
+  if(!u)for(const k in UNITS){const r=rest.match(new RegExp('^(.*?)\\s+(?:'+UNITS[k]+')$','i'));if(r){u=k;rest=r[1].trim();break;}}
+  rest=rest.replace(/^[عسكجدر]\s+/,'').trim();
+  const c=clean(rest||seg);
+  if(!c||c.length<=1||/^\d+$/.test(c)||/^[عسكجدر]$/.test(c))return{shop:'unk',kind:'count',qty:1,name:'⚠️ غير مفهوم: '+orig,bad:1};
+  const n=c+pn, box=u==='box'?'box':'count';
+  if(/ميه سلطه/.test(c))return u==='box'?{shop:'bf',kind:'box',qty:q,name:'مية سلطة'+pn}:{shop:'bf',kind:'money',amt:q,name:'مية سلطة'+pn};
+  if(inDict(c,SM)){
+    if(u==='money'||(/جبنه|لانشون|رومي/.test(c)&&!['count','sand','box'].includes(u)))return{shop:'sm',kind:'money',amt:q,name:n};
+    return{shop:'sm',kind:box,qty:q,name:n};
   }
-  return cleanText.includes(w);
-});
-
-function formatEmpCount(n){
-  if (n === 0) return '0 موظفين';
-  if (n === 1) return 'موظف واحد';
-  if (n === 2) return 'موظفان';
-  if (n >= 3 && n <= 10) return n + ' موظفين';
-  return n + ' موظفاً';
+  if(BK.some(w=>w==='عسل'?/(^|\s)عسل(\s|$)/.test(c):inDict(c,[w])))return{shop:'bk',kind:box,qty:q,name:n};
+  if(bf){
+    if(inDict(c,BF)){
+      if(/^(عيش|شامي|عيش بلدي|عيش شامي)$/.test(c)){const nm=(c.includes('شامي')?'عيش شامي':'عيش بلدي')+pn;return(u==='loaf'||u==='count')?{shop:'bf',kind:'bread',qty:q,name:nm}:{shop:'bf',kind:'money',amt:q,name:nm};}
+      const K={sand:'sand',box:'box',loaf:'bread',count:'eggs'};
+      if(K[u])return{shop:'bf',kind:K[u],qty:q,name:n};
+      if(u==='money')return{shop:'bf',kind:'money',amt:q,name:n};
+      if(c==='بيض')return{shop:'bf',kind:'eggs',qty:q,name:n};
+      return{shop:'bf',kind:'money',amt:q,name:n,low:q<5};
+    }
+  }else for(const[s,d]of[['ko',KO],['sy',SY],['gr',GR]])if(inDict(c,d))return{shop:s,kind:box,qty:q,name:n};
+  return{shop:'unk',kind:'count',qty:q,name:n};
 }
-
-/* LocalStorage معزول لكل مشرف مع try/catch للتصفح الخفي */
-const localStore = {
-  get(m){
-    try { return JSON.parse(localStorage.getItem('radar_meal_' + supervisorId + '_' + m)) || {items:[]}; }
-    catch(e){ return {items:[]}; }
-  },
-  set(m, data){
-    try { localStorage.setItem('radar_meal_' + supervisorId + '_' + m, JSON.stringify(data)); }
-    catch(e){}
-  }
-};
-
-function toast(msg, kind){
-  const t = document.createElement('div');
-  t.className = 'toast ' + (kind || '');
-  t.textContent = msg;
-  $('toasts').appendChild(t);
-  setTimeout(() => t.classList.add('out'), 2200);
-  setTimeout(() => t.remove(), 2600);
+const LBL={sand:'سندوتش',box:'علبة',bread:'رغيف',eggs:'عدد',count:'عدد'};
+const line=p=>p.bad?p.name:p.kind==='money'?p.name+': بـ '+fmt(p.amt)+' جنيه'+(p.low?' ⚠️':''):fmt(p.qty)+' '+LBL[p.kind]+' '+p.name;
+function readable(details,bf){return smartSplit(details).map(s=>{const p=parse(s,bf);return p?line(p):s;}).join('، ');}
+const SECS=[
+ {t:'🍽️ مطعم الفول والطعام الشعبي',c:'#00f2fe',k:['bf|sand','bf|box','bf|bread','bf|eggs','bf|money']},
+ {t:'🥣 الكشري والطواجن',c:'#00f2fe',k:['ko|count','ko|box']},
+ {t:'🌯 السوري والشاورما والبروست',c:'#4facfe',k:['sy|count','sy|box']},
+ {t:'🥩 المشويات والفراخ والحواوشي',c:'#ffa502',k:['gr|count','gr|box']},
+ {t:'🏪 السوبر ماركت والكشك',c:'#4facfe',k:['sm|count','sm|box','sm|money']},
+ {t:'🥐 المخبز والفطاطري',c:'#ffa502',k:['bk|count','bk|box']},
+ {t:'🔍 أصناف متفرقة (راجع مكان شرائها)',c:'#b0b8c6',k:['unk|count']}
+];
+function sections(items,bf){
+  const g={};
+  items.forEach(it=>smartSplit(it.details||'').forEach(seg=>{
+    const p=parse(seg,bf); if(!p)return;
+    const gk=p.shop+'|'+p.kind,mp=g[gk]||(g[gk]=new Map()),k=keyOf(p.name),e=mp.get(k)||{name:p.name,kind:p.kind,qty:0,amt:0,low:false};
+    e.qty+=p.qty||0;e.amt+=p.amt||0;e.low=e.low||!!p.low;mp.set(k,e);
+  }));
+  return SECS.map(s=>({t:s.t,c:s.c,rows:[].concat(...s.k.map(k=>g[k]?[...g[k].values()]:[])).map(e=>e.kind==='money'
+    ?{name:e.name,val:'بـ '+fmt(e.amt)+' جنيه',money:1,low:e.low}
+    :{name:e.name,val:fmt(e.qty)+' '+LBL[e.kind]})})).filter(s=>s.rows.length);
 }
-function openM(id){ $(id).classList.remove('hidden'); }
-function closeM(id){ $(id).classList.add('hidden'); }
-document.querySelectorAll('.modal').forEach(m => {
-  m.addEventListener('click', e => { if (e.target === m) m.classList.add('hidden'); });
-  m.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => m.classList.add('hidden')));
-});
+/*ENDLOGIC*/
 
+/* ---------- Firebase ---------- */
+firebase.initializeApp({apiKey:"AIzaSyBfOJPkWbmcJ6s29bDNysr-H0Kx-Js3Gy0",authDomain:"am--rewards.firebaseapp.com",databaseURL:"https://am--rewards-default-rtdb.firebaseio.com",projectId:"am--rewards",storageBucket:"am--rewards.firebasestorage.app",messagingSenderId:"744783579735",appId:"1:744783579735:web:45e00de9998893bbc9b112"});
+const db=firebase.firestore();
+db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+
+let SID=null;
+try{SID=new URLSearchParams(location.search).get('id')||localStorage.getItem('radar_supervisor_id');}catch(e){}
+if(!SID)SID=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'sup_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+try{localStorage.setItem('radar_supervisor_id',SID);}catch(e){}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MEALS={breakfast:{label:'الفطار',icon:'🥪',doc:'active_breakfast'},dinner:{label:'العشاء / الغداء',icon:'🍔',doc:'active_dinner'}};
+let meal='breakfast',unsub=null,tab='cashier',state={items:[]},editingId=null;const pay={};
+const bf=()=>meal==='breakfast';
+const LS={get(m){try{return JSON.parse(localStorage.getItem('radar_'+SID+'_'+m))||{items:[]};}catch(e){return{items:[]};}},set(m,d){try{localStorage.setItem('radar_'+SID+'_'+m,JSON.stringify(d));}catch(e){}}};
+const ref=m=>db.collection('work_orders').doc(SID+'_'+MEALS[m||meal].doc);
+
+function toast(msg,kind){const t=document.createElement('div');t.className='toast '+(kind||'');t.textContent=msg;$('toasts').appendChild(t);setTimeout(()=>t.classList.add('out'),2200);setTimeout(()=>t.remove(),2700);}
 async function copyText(text){
-  try{
-    if (navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; }
-  }catch(e){}
-  try{
-    const ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    const ok = document.execCommand('copy'); ta.remove(); return ok;
-  }catch(e){ return false; }
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true;}}catch(e){}
+  try{const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}
 }
-
-/* ---------- Firebase Firestore مع فحص المزامنة الدقيق ---------- */
-const ref = (m) => db.collection('work_orders').doc(`${supervisorId}_${MEALS[m || meal].doc}`);
-
-function setSync(status){
-  const b = $('syncBadge');
-  if (b){
-    b.textContent = status ? '✅ متزامن' : '⚠️ محلي فقط';
-    b.className = 'badge ' + (status ? 'open' : 'closed');
-  }
-}
+const openM=id=>$(id).classList.remove('hidden');
+document.querySelectorAll('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-close'))m.classList.add('hidden');});});
+function setSync(ok){const b=$('sync');b.textContent=ok?'✅ متزامن':'⚠️ محلي فقط';b.className='badge '+(ok?'b-ok':'b-wait');}
 
 function listen(){
-  if (unsub){ unsub(); unsub = null; }
-  state = localStore.get(meal);
-  render();
-
-  try {
-    unsub = ref().onSnapshot({ includeMetadataChanges: true }, snap => {
-      setSync(!snap.metadata.fromCache && !snap.metadata.hasPendingWrites);
-      if (snap.exists && Array.isArray(snap.data().items)){
-        state = {items: snap.data().items};
-        localStore.set(meal, state);
-        render();
-        if (isSummaryCalculated) calculateAndDisplaySummary();
-      }
-    }, err => {
-      console.warn('Sync offline notice:', err);
-      setSync(false);
-    });
-  } catch(e) {
-    setSync(false);
-  }
+  if(unsub){unsub();unsub=null;}
+  state=LS.get(meal);render();
+  try{unsub=ref().onSnapshot({includeMetadataChanges:true},snap=>{
+    setSync(!snap.metadata.fromCache&&!snap.metadata.hasPendingWrites);
+    if(snap.exists&&Array.isArray(snap.data().items)){state={items:snap.data().items};LS.set(meal,state);render();}
+  },err=>{console.warn(err);setSync(false);});}catch(e){setSync(false);}
 }
-
 function mutate(fn){
-  const next = fn(state);
-  state = next;
-  localStore.set(meal, state);
-  render();
-  if (isSummaryCalculated) calculateAndDisplaySummary();
-
-  ref().set({
-    supervisorId: supervisorId,
-    items: next.items,
-    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-  }, {merge:true})
-    .then(() => setSync(true))
-    .catch(e => {
-      setSync(false);
-      console.warn('Offline queued:', e);
-    });
+  state=fn(state);LS.set(meal,state);render();
+  ref().set({supervisorId:SID,items:state.items,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
+    .then(()=>setSync(true)).catch(e=>{setSync(false);console.warn(e);});
 }
 
-/* ---------- نظام التقطيع الذكي الفولاذي الشامل والمصحح ---------- */
-function smartSplit(t){
-  let normalized = toEn(t).replace(/\r\n/g, '\n');
-  
-  // 1. تقطيع "ب" بدون كسر الأسطر (يعتمد على المسافة والتاب فقط)
-  normalized = normalized.replace(/(^|[ \t])ب\u0640*[ \t]*(\d+)/gm, '$1ب$2');
-
-  // 2. فصل الشرطة المحاطة بمسافات كفاصل رسمي
-  normalized = normalized.replace(/\s+[-–—]\s+/g, '\n');
-
-  // 3. فصل و الملتصقة برقم: و10 -> 10
-  normalized = normalized.replace(/(?:^|\n|\s)و(\d+)/g, '\n$1');
-  
-  // 4. فصل الأرقام الملتصقة بالحروف بدون Lookbehind لحماية أجهزة Safari
-  normalized = normalized.replace(/(\d+(?:\/\d+)?)\s*([أ-يa-zA-Z])/g, '$1 $2');
-  
-  // 5. الفواصل الصريحة
-  normalized = normalized.replace(/[\+_\u060C\u061B;,]+/g, '\n');
-  normalized = normalized.replace(/\s+و\s+/g, '\n');
-
-  // 6. فصل و الملتصقة بالكلمات الشائعة
-  normalized = normalized.replace(/(?:^|\n|\s)و(كنز|كانز|شيبسي|سيبسي|فول|طعمية|طعميه|بيض|بطاطس|مسقعة|مسقعه|بتنجان|باذنجان|سجاير|عسل|معسل|فحم|فطير|جبنة|جبنه|لانشون|نسكافيه)/g, '\n$1');
-  
-  // 7. فصل الكلمات التي يليها رقم مباشرة دون استثناء
-  normalized = normalized.replace(/([^\d\n])\s+(\d+)/g, '$1\n$2');
-
-  return normalized.split('\n').map(s => s.trim()).filter(Boolean);
-}
-
-// دالة فحص وتصنيف كل صنف بدقة متناهية
-function parseRawItem(seg, isBreakfast){
-  seg = toEn(seg).trim();
-  if (!seg) return null;
-
-  // دعم الكسور والأوزان
-  seg = seg.replace(/^(\d+)\/(\d+)\s*/, (m,a,b) => String(+a / +b) + ' ')
-           .replace(/^نص\s+/, '0.5 ')
-           .replace(/^ربع\s+/, '0.25 ');
-
-  let priceNote = '';
-  // استخراج فئة السعر مع دعم كل أشكال "ب" و "بـ"
-  let mPrice = seg.match(/^(.*?)\s+ب\u0640*(\d+(?:\.\d+)?)\s*(?:جنيه|جنية|ج)?$/i) ||
-               seg.match(/^(.*?)\s*ب(\d+(?:\.\d+)?)\s*(?:جنيه|جنية|ج)?$/i);
-  if (mPrice && mPrice[1].trim()){
-    seg = mPrice[1].trim();
-    priceNote = ' (فئة ' + mPrice[2] + ' جنيه)';
-  }
-
-  seg = seg.replace(/\s+ب\u0640*$/i, '').trim();
-  seg = seg.replace(/(^|\s)(?:كيس|اكياس|أكياس)(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
-  seg = seg.replace(/^و\s*/, '').trim();
-
-  let qty = 1;
-  let unit = ''; // 'sand', 'box', 'count', 'loaf', 'money'
-
-  // دعم "بـ 15 فول" المباشرة
-  let mLeadingMoney = seg.match(/^ب\u0640*(\d+(?:\.\d+)?)\s+(.*)$/i);
-  let rest = seg;
-  if (mLeadingMoney){
-    unit = 'money';
-    qty = +mLeadingMoney[1];
-    rest = mLeadingMoney[2].trim();
-  } else {
-    let mNum = seg.match(/^(\d+(?:\.\d+)?)\s*(.*)$/);
-    if (mNum){
-      qty = +mNum[1];
-      rest = mNum[2].trim();
-    }
-  }
-
-  let hasCountPrefix = rest.match(/^(?:د|عدد|x)\s+/i);
-  if (hasCountPrefix){
-    unit = 'count';
-    rest = rest.replace(/^(?:د|عدد|x)\s+/i, '').trim();
-  }
-
-  let mLoaf = rest.match(/^(?:ر|رغيف|ارغفة|أرغفة)\s+(.*)$/i) || rest.match(/^(?:ر|رغيف|ارغفة|أرغفة)$/i);
-  if (mLoaf){ unit = 'loaf'; rest = (mLoaf[1] || '').trim(); }
-
-  let mSand = rest.match(/^(?:س|سندوتش|ساندوتش|سندوتشات)\s+(.*)$/i) || rest.match(/^(?:س|سندوتش|ساندوتش|سندوتشات)$/i);
-  if (!unit && mSand){ unit = 'sand'; rest = (mSand[1] || '').trim(); }
-
-  let mBox = rest.match(/^(?:ع|علبه|علبة|علب)\s+(.*)$/i) || rest.match(/^(?:ع|علبه|علبة|علب)$/i);
-  if (mBox){ unit = 'box'; rest = (mBox[1] || '').trim(); }
-
-  let mCount = rest.match(/^(?:د|عدد|x)\s+(.*)$/i) || rest.match(/^(?:د|عدد|x)$/i);
-  if (!unit && mCount){ unit = 'count'; rest = (mCount[1] || '').trim(); }
-
-  let mMoney = rest.match(/^(?:ج|جنيه|جنية|ب\u0640*)\s+(.*)$/i) || rest.match(/^(?:ج|جنيه|جنية)$/i);
-  if (!unit && mMoney){ unit = 'money'; rest = (mMoney[1] || '').trim(); }
-
-  if (!unit){
-    let mEndLoaf = rest.match(/^(.*?)\s+(?:ر|رغيف)$/i);
-    if (mEndLoaf){ unit = 'loaf'; rest = mEndLoaf[1].trim(); }
-    let mEndSand = rest.match(/^(.*?)\s+(?:س|سندوتش|ساندوتش)$/i);
-    if (!unit && mEndSand){ unit = 'sand'; rest = mEndSand[1].trim(); }
-    let mEndBox = rest.match(/^(.*?)\s+(?:ع|علبه|علبة)$/i);
-    if (!unit && mEndBox){ unit = 'box'; rest = mEndBox[1].trim(); }
-    let mEndCount = rest.match(/^(.*?)\s+(?:د|عدد|x)$/i);
-    if (!unit && mEndCount){ unit = 'count'; rest = mEndCount[1].trim(); }
-    let mEndMoney = rest.match(/^(.*?)\s+(?:ج|جنيه|جنية)$/i);
-    if (!unit && mEndMoney){ unit = 'money'; rest = mEndMoney[1].trim(); }
-  }
-
-  rest = rest.replace(/^[عسكجدر]\s+/i, '').trim();
-
-  let clean = cleanItemName(rest || seg);
-  
-  if (!clean || clean.length <= 1 || /^\d+$/.test(clean) || /^[عسكجدر]$/.test(clean)){
-    return { shop: 'unknown', kind: 'count', qty: 1, name: '⚠️ غير مفهوم: ' + seg };
-  }
-
-  // 1. مية السلطة
-  if (clean.includes('ميه سلطه') || clean.includes('مية سلطة') || clean.includes('ميه سلطة') || clean.includes('مية سلطه')){
-    if (unit === 'box') return { shop: 'bf_restaurant', kind: 'box', qty, name: 'مية سلطة' + priceNote };
-    return { shop: 'bf_restaurant', kind: 'money', amt: qty, name: 'مية سلطة' + priceNote, low: qty < 5 && qty > 0 };
-  }
-
-  // 2. السوبر ماركت والكشك مع دعم الجنيه والأجبان بـ 'جبنه'
-  if (inDict(clean, SUPERMARKET_DICT)){
-    if (unit === 'money') return { shop: 'supermarket', kind: 'money', amt: qty, name: clean + priceNote };
-    if (clean.includes('جبنه') || clean.includes('لانشون') || clean.includes('رومي')){
-      if (unit !== 'count' && unit !== 'sand' && unit !== 'box'){
-        return { shop: 'supermarket', kind: 'money', amt: qty, name: clean + priceNote };
-      }
-    }
-    return { shop: 'supermarket', kind: unit === 'box' ? 'box' : 'count', qty, name: clean + priceNote };
-  }
-
-  // 3. المخبز والفطاطري مع حماية العسل الصريح
-  const isBakery = BAKERY_DICT.some(w => {
-    if (w === 'عسل') return /(?:^|\s)(?:ال)?عسل(?:\s|$)/.test(clean);
-    return inDict(clean, [w]);
-  });
-  if (isBakery){
-    return { shop: 'bakery', kind: unit === 'box' ? 'box' : 'count', qty, name: clean + priceNote };
-  }
-
-  // 4. مطعم الفول والطعام الشعبي
-  if (isBreakfast){
-    if (inDict(clean, RESTAURANT_BF_DICT)){
-      if (clean === 'عيش' || clean === 'عيش بلدي' || clean === 'شامي' || clean === 'عيش شامي'){
-        if (unit === 'loaf' || unit === 'count'){
-          return { shop: 'bf_restaurant', kind: 'bread', qty, name: (clean.includes('شامي') ? 'عيش شامي' : 'عيش بلدي') + priceNote };
-        }
-        return { shop: 'bf_restaurant', kind: 'money', amt: qty, name: (clean.includes('شامي') ? 'عيش شامي' : 'عيش بلدي') + priceNote, low: qty < 5 && qty > 0 };
-      }
-
-      if (unit === 'sand') return { shop: 'bf_restaurant', kind: 'sand', qty, name: clean + priceNote };
-      if (unit === 'box') return { shop: 'bf_restaurant', kind: 'box', qty, name: clean + priceNote };
-      if (unit === 'loaf') return { shop: 'bf_restaurant', kind: 'bread', qty, name: clean + priceNote };
-      if (unit === 'count') return { shop: 'bf_restaurant', kind: 'eggs', qty, name: clean + priceNote };
-      if (unit === 'money') return { shop: 'bf_restaurant', kind: 'money', amt: qty, name: clean + priceNote, low: qty < 5 && qty > 0 };
-
-      if (clean === 'بيض'){
-        return { shop: 'bf_restaurant', kind: 'eggs', qty, name: 'بيض' + priceNote };
-      }
-
-      // بالجنيه تلقائياً مع تمرير علم انخفاض المبلغ دون تشويه الاسم
-      return { shop: 'bf_restaurant', kind: 'money', amt: qty, name: clean + priceNote, low: qty < 5 && qty > 0 };
-    }
-  }
-
-  // 5. محلات العشاء المتخصصة مع inDict
-  if (!isBreakfast){
-    if (inDict(clean, KOSHARY_DICT)) return { shop: 'dinner_koshary', kind: 'count', qty, name: clean + priceNote };
-    if (inDict(clean, SYRIAN_DICT)) return { shop: 'dinner_syrian', kind: 'count', qty, name: clean + priceNote };
-    if (inDict(clean, GRILL_DICT)) return { shop: 'dinner_grill', kind: 'count', qty, name: clean + priceNote };
-  }
-
-  return { shop: 'unknown', kind: 'count', qty, name: clean + priceNote };
-}
-
-function aggregate(items){
-  const isBreakfast = (meal === 'breakfast');
-
-  const bfSand = new Map();
-  const bfBoxes = new Map();
-  const bfMoney = new Map();
-  const bfBread = new Map();
-  const bfEggs = new Map();
-
-  const dinKoshary = new Map();
-  const dinSyrian = new Map();
-  const dinGrill = new Map();
-
-  const supermarket = new Map();
-  const supermarketMoney = new Map();
-  const bakery = new Map();
-  const unknown = new Map();
-
-  items.forEach(it => {
-    smartSplit(it.details || '').forEach(seg => {
-      const p = parseRawItem(seg, isBreakfast);
-      if (!p) return;
-
-      const k = keyOf(p.name);
-
-      if (p.shop === 'supermarket'){
-        if (p.kind === 'money'){
-          const e = supermarketMoney.get(k) || {name: p.name, amt: 0};
-          e.amt += p.amt;
-          supermarketMoney.set(k, e);
-        } else {
-          const e = supermarket.get(k) || {name: p.name, qty: 0};
-          e.qty += p.qty;
-          supermarket.set(k, e);
-        }
-      } else if (p.shop === 'bakery'){
-        const e = bakery.get(k) || {name: p.name, qty: 0};
-        e.qty += p.qty;
-        bakery.set(k, e);
-      } else if (p.shop === 'bf_restaurant'){
-        if (p.kind === 'bread'){
-          const e = bfBread.get(k) || {name: p.name, qty: 0};
-          e.qty += p.qty;
-          bfBread.set(k, e);
-        } else if (p.kind === 'eggs'){
-          const e = bfEggs.get(k) || {name: p.name, qty: 0};
-          e.qty += p.qty;
-          bfEggs.set(k, e);
-        } else if (p.kind === 'money'){
-          const e = bfMoney.get(k) || {name: p.name, amt: 0, low: false};
-          e.amt += p.amt;
-          e.low = e.low || p.low;
-          bfMoney.set(k, e);
-        } else if (p.kind === 'box'){
-          const e = bfBoxes.get(k) || {name: p.name, qty: 0};
-          e.qty += p.qty;
-          bfBoxes.set(k, e);
-        } else {
-          const e = bfSand.get(k) || {name: p.name, qty: 0};
-          e.qty += p.qty;
-          bfSand.set(k, e);
-        }
-      } else if (p.shop === 'dinner_koshary'){
-        const e = dinKoshary.get(k) || {name: p.name, qty: 0};
-        e.qty += p.qty;
-        dinKoshary.set(k, e);
-      } else if (p.shop === 'dinner_syrian'){
-        const e = dinSyrian.get(k) || {name: p.name, qty: 0};
-        e.qty += p.qty;
-        dinSyrian.set(k, e);
-      } else if (p.shop === 'dinner_grill'){
-        const e = dinGrill.get(k) || {name: p.name, qty: 0};
-        e.qty += p.qty;
-        dinGrill.set(k, e);
-      } else {
-        const e = unknown.get(k) || {name: p.name, qty: 0};
-        e.qty += p.qty;
-        unknown.set(k, e);
-      }
-    });
-  });
-
-  return {
-    bfSand: [...bfSand.values()].sort((a,b) => b.qty - a.qty),
-    bfBoxes: [...bfBoxes.values()].sort((a,b) => b.qty - a.qty),
-    bfMoney: [...bfMoney.values()].sort((a,b) => b.amt - a.amt),
-    bfBread: [...bfBread.values()].sort((a,b) => b.qty - a.qty),
-    bfEggs: [...bfEggs.values()].sort((a,b) => b.qty - a.qty),
-    dinKoshary: [...dinKoshary.values()].sort((a,b) => b.qty - a.qty),
-    dinSyrian: [...dinSyrian.values()].sort((a,b) => b.qty - a.qty),
-    dinGrill: [...dinGrill.values()].sort((a,b) => b.qty - a.qty),
-    supermarket: [...supermarket.values()].sort((a,b) => b.qty - a.qty),
-    supermarketMoney: [...supermarketMoney.values()].sort((a,b) => b.amt - a.amt),
-    bakery: [...bakery.values()].sort((a,b) => b.qty - a.qty),
-    unknown: [...unknown.values()].sort((a,b) => b.qty - a.qty)
-  };
-}
-
-const fmt = n => (Math.round(n * 100) / 100).toLocaleString('en-US');
-
-/* دالة صياغة الطلب لكل موظف بكلمات عربية واضحة للمطعم */
-function readable(details){
-  const bf = (meal === 'breakfast');
-  return smartSplit(details).map(seg => {
-    const p = parseRawItem(seg, bf);
-    if (!p) return seg;
-    if (p.amt != null) return p.name + ' بـ ' + fmt(p.amt) + ' جنيه';
-    const u = {sand:'سندوتش', box:'علبة', bread:'رغيف'}[p.kind] || '';
-    return (fmt(p.qty) + ' ' + u + ' ' + p.name).replace(/\s+/g,' ').trim();
-  }).filter(Boolean).join('، ');
-}
-
-function buildSummary(){
-  const a = aggregate(state.items);
-  const isBreakfast = (meal === 'breakfast');
-  const d = new Date().toLocaleDateString('ar-EG', {weekday:'long', day:'numeric', month:'long'});
-  let t = MEALS[meal].icon + ' فرز أوردر ' + MEALS[meal].label + ' - ' + d + '\n';
-
-  if (isBreakfast){
-    const hasBf = (a.bfSand.length || a.bfBoxes.length || a.bfBread.length || a.bfEggs.length || a.bfMoney.length);
-    if (hasBf){
-      t += '\n🍽️ مطعم الفول والطعام الشعبي:\n';
-      if (a.bfSand.length) t += a.bfSand.map(s => '• ' + fmt(s.qty) + ' سندوتش ' + s.name).join('\n') + '\n';
-      if (a.bfBoxes.length) t += a.bfBoxes.map(b => '• ' + fmt(b.qty) + ' علبة ' + b.name).join('\n') + '\n';
-      if (a.bfBread.length) t += a.bfBread.map(b => '• ' + fmt(b.qty) + ' رغيف ' + b.name).join('\n') + '\n';
-      if (a.bfEggs.length) t += a.bfEggs.map(e => '• ' + fmt(e.qty) + ' عدد ' + e.name).join('\n') + '\n';
-      if (a.bfMoney.length) t += a.bfMoney.map(m => '• ' + m.name + ': بـ ' + fmt(m.amt) + ' جنيه' + (m.low ? ' (⚠️ تأكد من المبلغ)' : '')).join('\n') + '\n';
-    }
-  } else {
-    if (a.dinKoshary.length){
-      t += '\n🥣 محل الكشري والطواجن:\n' + a.dinKoshary.map(s => '• ' + fmt(s.qty) + ' ' + s.name).join('\n') + '\n';
-    }
-    if (a.dinSyrian.length){
-      t += '\n🌯 المطعم السوري، الشاورما، الكريب والبروست:\n' + a.dinSyrian.map(s => '• ' + fmt(s.qty) + ' ' + s.name).join('\n') + '\n';
-    }
-    if (a.dinGrill.length){
-      t += '\n🥩 المشويات والحواوشي والفراخ:\n' + a.dinGrill.map(s => '• ' + fmt(s.qty) + ' ' + s.name).join('\n') + '\n';
-    }
-  }
-
-  if (a.supermarket.length || a.supermarketMoney.length){
-    t += '\n🏪 السوبر ماركت والكشك:\n';
-    if (a.supermarket.length) t += a.supermarket.map(s => '• ' + fmt(s.qty) + ' ' + s.name).join('\n') + '\n';
-    if (a.supermarketMoney.length) t += a.supermarketMoney.map(m => '• ' + m.name + ': بـ ' + fmt(m.amt) + ' جنيه').join('\n') + '\n';
-  }
-
-  if (a.bakery.length){
-    t += '\n🥐 المخبز والفطاطري:\n' + a.bakery.map(b => '• ' + fmt(b.qty) + ' ' + b.name).join('\n') + '\n';
-  }
-
-  if (a.unknown.length){
-    t += '\n🔍 أصناف متفرقة (راجع مكان شرائها):\n' + a.unknown.map(u => '• ' + fmt(u.qty) + ' ' + u.name).join('\n') + '\n';
-  }
-
+/* ---------- Text builders ---------- */
+function summaryText(){
+  const d=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+  let t=MEALS[meal].icon+' فرز أوردر '+MEALS[meal].label+' - '+d+'\n';
+  sections(state.items,bf()).forEach(s=>{t+='\n'+s.t+':\n'+s.rows.map(r=>r.money?'• '+r.name+': '+r.val:'• '+r.val+' '+r.name).join('\n')+'\n';});
   return t.trim();
 }
-
-/* دالة صياغة الشنط الفردية بنصوص مقروءة للمطعم */
-function buildIndividualBagsText(){
-  if (!state.items.length) return '';
-  const d = new Date().toLocaleDateString('ar-EG', {weekday:'long', day:'numeric', month:'long'});
-  let t = '🛍️ أوردر ' + MEALS[meal].label + ' - شنط منفصلة بالأسماء (' + d + ')\n';
-  t += '⚠️ برجاء تجهيز كل طلب في كيس/شنطة منفصلة وكتابة الاسم عليه:\n';
-  t += '━━━━━━━━━━━━━━━━━━━━\n';
-  state.items.forEach((it, idx) => {
-    t += (idx + 1) + '. كيس باسم (' + it.name + '):\n';
-    t += '   📦 ' + readable(it.details) + '\n\n';
-  });
-  t += '━━━━━━━━━━━━━━━━━━━━\n';
-  t += '🥪 تم التجهيز عبر رادار أوردرات الشغل';
-  return t.trim();
+function bagsText(){
+  const d=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+  let t='🛍️ أوردر '+MEALS[meal].label+' - شنط منفصلة بالأسماء ('+d+')\n⚠️ كل طلب في كيس منفصل وعليه الاسم:\n━━━━━━━━━━━━━━━━\n';
+  state.items.forEach((it,i)=>{t+=(i+1)+'. كيس باسم ('+it.name+'):\n   📦 '+readable(it.details,bf())+'\n\n';});
+  return (t+'━━━━━━━━━━━━━━━━').trim();
 }
 
-function checkDuplicates(items){
-  const map = new Map();
-  const duplicates = [];
-
-  items.forEach(it => {
-    const orderFingerprint = keyOf(it.name) + '___' + cleanItemName(it.details || '');
-    if (map.has(orderFingerprint)){
-      duplicates.push({ name: it.name, details: it.details });
-    } else {
-      map.set(orderFingerprint, true);
-    }
-  });
-
-  return duplicates;
-}
-
-function checkOldOrder(){
-  if (!state.items || state.items.length === 0){
-    $('oldOrderBanner').style.display = 'none';
-    return;
-  }
-  const firstItem = state.items[0];
-  if (firstItem && firstItem.createdAt){
-    const itemDate = new Date(firstItem.createdAt).toDateString();
-    const today = new Date().toDateString();
-    if (itemDate !== today){
-      $('oldOrderBanner').style.display = 'block';
-      return;
-    }
-  }
-  $('oldOrderBanner').style.display = 'none';
-}
-
-function updateMealUI(){
-  const isBreakfast = (meal === 'breakfast');
-  $('shortcutsBar').classList.remove('hidden');
-  
-  if (isBreakfast){
-    $('fDetails').placeholder = 'اكتب براحتك: 2 س فول + 1 ع مسقعة + 10 ر عيش + 50 عيش + 1 شيبسي ب 10 + 2 معسل + 1/2 فرخة';
-  } else {
-    $('fDetails').placeholder = 'اكتب براحتك: 1 ع كشري لارج + 2 س شاورما + 1 كريب كرانشي + 1/2 فرخة + 2 كانز بيبسي';
-  }
-}
-
+/* ---------- Render ---------- */
 function render(){
-  document.querySelectorAll('.meals button').forEach(b => b.classList.toggle('on', b.dataset.meal === meal));
-  const n = state.items.length;
-  $('orderCountBadge').textContent = formatEmpCount(n);
-  
-  $('tb-cashier').classList.toggle('on', tab === 'cashier');
-  $('tb-deliver').classList.toggle('on', tab === 'deliver');
-  $('tb-all').classList.toggle('on', tab === 'all');
-  
-  $('paneCashier').classList.toggle('hidden', tab !== 'cashier');
-  $('paneDeliver').classList.toggle('hidden', tab !== 'deliver');
-  $('paneAll').classList.toggle('hidden', tab !== 'all');
-  
-  checkOldOrder();
-
-  if (tab === 'deliver') renderDeliver();
-  if (tab === 'all') renderAllOrders();
+  document.querySelectorAll('.meals button').forEach(b=>b.classList.toggle('on',b.dataset.meal===meal));
+  const n=state.items.length,done=state.items.filter(i=>i.delivered).length;
+  $('sN').textContent=n;$('sD').textContent=done;$('sL').textContent=n-done;
+  $('cnt').textContent=MEALS[meal].icon+' '+MEALS[meal].label;
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  $('paneCashier').classList.toggle('hidden',tab!=='cashier');$('paneDeliver').classList.toggle('hidden',tab!=='deliver');$('paneAll').classList.toggle('hidden',tab!=='all');
+  const f=state.items[0];$('oldBanner').classList.toggle('hidden',!(f&&f.createdAt&&new Date(f.createdAt).toDateString()!==new Date().toDateString()));
+  if(tab==='cashier')renderCashier();else if(tab==='deliver')renderDeliver();else renderAll();
 }
-
-/* ---------- حساب وعرض الملخص النهائي المنقح ---------- */
-function calculateAndDisplaySummary(){
-  isSummaryCalculated = true;
-  const p = $('summaryResultsContainer');
-  const dupContainer = $('dupAlertContainer');
-  const isBreakfast = (meal === 'breakfast');
-
-  if (!state.items.length){
-    p.innerHTML = '<div class="card empty">📭 لسه مفيش موظفين متسجلين في أوردر ' + esc(MEALS[meal].label) + '.</div>';
-    dupContainer.innerHTML = '';
-    return;
-  }
-
-  const dups = checkDuplicates(state.items);
-  if (dups.length > 0){
-    dupContainer.innerHTML = '<div class="alert-dup">' +
-      '⚠️ <b>تنبيه بخصوص أوردرات مكررة:</b> تم تسجيل نفس الموظف والطلب مرتين:<br>' +
-      dups.map(d => '• <b>' + esc(d.name) + ':</b> ' + esc(d.details)).join('<br>') +
-      '</div>';
-  } else {
-    dupContainer.innerHTML = '';
-  }
-
-  const a = aggregate(state.items);
-  let h = '';
-
-  if (isBreakfast){
-    const hasBf = (a.bfSand.length || a.bfBoxes.length || a.bfBread.length || a.bfEggs.length || a.bfMoney.length);
-    if (hasBf){
-      h += '<div class="card"><h2>🍽️ طلبات مطعم الفول والطعام الشعبي</h2><ul class="agg">';
-      if (a.bfSand.length) h += a.bfSand.map(s => '<li><span>' + esc(s.name) + '</span><b>' + fmt(s.qty) + ' سندوتش</b></li>').join('');
-      if (a.bfBoxes.length) h += a.bfBoxes.map(b => '<li><span>' + esc(b.name) + '</span><b>' + fmt(b.qty) + ' علبة</b></li>').join('');
-      if (a.bfBread.length) h += a.bfBread.map(b => '<li><span>' + esc(b.name) + '</span><b>' + fmt(b.qty) + ' رغيف</b></li>').join('');
-      if (a.bfEggs.length) h += a.bfEggs.map(e => '<li><span>' + esc(e.name) + '</span><b>' + fmt(e.qty) + ' عدد</b></li>').join('');
-      if (a.bfMoney.length) h += a.bfMoney.map(m => '<li><span>' + esc(m.name) + '</span><b>بـ ' + fmt(m.amt) + ' جنيه' + (m.low ? ' ⚠️' : '') + '</b></li>').join('');
-      h += '</ul></div>';
-    }
-  } else {
-    if (a.dinKoshary.length){
-      h += '<div class="card"><h2>🥣 مشوار محل الكشري والطواجن</h2><ul class="agg">' +
-        a.dinKoshary.map(s => '<li><span>' + esc(s.name) + '</span><b>' + fmt(s.qty) + ' عدد</b></li>').join('') + '</ul></div>';
-    }
-    if (a.dinSyrian.length){
-      h += '<div class="card" style="border-color:var(--secondary-neon)"><h2>🌯 مشوار السوري، الشاورما، الكريب والبروست</h2><ul class="agg">' +
-        a.dinSyrian.map(s => '<li><span>' + esc(s.name) + '</span><b>' + fmt(s.qty) + ' عدد</b></li>').join('') + '</ul></div>';
-    }
-    if (a.dinGrill.length){
-      h += '<div class="card" style="border-color:var(--warning-color)"><h2>🥩 مشوار المشويات والحواوشي والفراخ</h2><ul class="agg">' +
-        a.dinGrill.map(s => '<li><span>' + esc(s.name) + '</span><b>' + fmt(s.qty) + ' عدد</b></li>').join('') + '</ul></div>';
-    }
-  }
-
-  // كارت السوبر ماركت والكشك
-  if (a.supermarket.length || a.supermarketMoney.length){
-    h += '<div class="card" style="border-color:var(--secondary-neon)"><h2>🏪 مشوار السوبر ماركت والكشك</h2><ul class="agg">';
-    if (a.supermarket.length) h += a.supermarket.map(s => '<li><span>' + esc(s.name) + '</span><b>' + fmt(s.qty) + ' عدد</b></li>').join('');
-    if (a.supermarketMoney.length) h += a.supermarketMoney.map(m => '<li><span>' + esc(m.name) + '</span><b>بـ ' + fmt(m.amt) + ' جنيه</b></li>').join('');
-    h += '</ul></div>';
-  }
-
-  // كارت المخبز
-  if (a.bakery.length){
-    h += '<div class="card" style="border-color:var(--warning-color)"><h2>🥐 مشوار المخبز والفطاطري</h2><ul class="agg">' +
-      a.bakery.map(b => '<li><span>' + esc(b.name) + '</span><b>' + fmt(b.qty) + ' عدد</b></li>').join('') + '</ul></div>';
-  }
-
-  // كارت الأصناف المتفرقة
-  if (a.unknown.length){
-    h += '<div class="card" style="border-color:rgba(176,184,198,.4)"><h2>🔍 أصناف متفرقة (راجع مكان شرائها)</h2><ul class="agg">' +
-      a.unknown.map(u => '<li><span>' + esc(u.name) + '</span><b>' + fmt(u.qty) + ' عدد</b></li>').join('') + '</ul></div>';
-  }
-
-  // أزرار النسخ والمشاركة
-  h += '<div class="row" style="margin-bottom:8px">' +
-       '<button class="btn" id="copySum" type="button">📋 نسخ مجمّع للمطعم</button>' +
-       '<button class="btn ok" id="waSum" type="button">💬 واتساب مجمّع</button>' +
-       '</div>' +
-       '<div class="row" style="margin-bottom:14px">' +
-       '<button class="btn ghost" id="copyBags" type="button">🛍️ نسخ كـ شنط فردية</button>' +
-       '<button class="btn ok" id="waBags" type="button" style="background:linear-gradient(135deg, #00f2fe, #4facfe)">💬 واتساب شنط فردية</button>' +
-       '</div>';
-
-  p.innerHTML = h;
-
-  $('copySum').onclick = async () => toast(await copyText(buildSummary()) ? '📋 تم نسخ الملخص المجمّع' : '❌ تعذر النسخ', 'info');
-  $('waSum').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(buildSummary()), '_blank', 'noopener');
-
-  $('copyBags').onclick = async () => toast(await copyText(buildIndividualBagsText()) ? '🛍️ تم نسخ لستة الشنط بالأسماء' : '❌ تعذر النسخ', 'info');
-  $('waBags').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(buildIndividualBagsText()), '_blank', 'noopener');
+function renderCashier(){
+  const p=$('paneCashier');
+  if(!state.items.length){p.innerHTML='<div class="card empty">📭 لسه مفيش طلبات متسجلة في أوردر '+esc(MEALS[meal].label)+'.</div>';return;}
+  const seen=new Map(),dups=[];
+  state.items.forEach(it=>{const k=keyOf(it.name)+'|'+clean(it.details||'');if(seen.has(k))dups.push(it);else seen.set(k,1);});
+  let h=dups.length?'<div class="alert">⚠️ <b>طلبات مكررة:</b><br>'+dups.map(d=>'• '+esc(d.name)+': '+esc(d.details)).join('<br>')+'</div>':'';
+  sections(state.items,bf()).forEach(s=>{
+    h+='<div class="card sec" style="--c:'+s.c+'"><h2>'+s.t+'</h2><ul class="agg">'+s.rows.map(r=>'<li><span>'+esc(r.name)+'</span><b>'+r.val+(r.low?' ⚠️':'')+'</b></li>').join('')+'</ul></div>';
+  });
+  h+='<div class="row"><button class="btn" id="cSum" type="button">📋 نسخ مجمّع للمطعم</button><button class="btn ok" id="wSum" type="button">💬 واتساب مجمّع</button></div>'+
+     '<div class="row" style="margin-bottom:14px"><button class="btn ghost" id="cBag" type="button">🛍️ نسخ شنط فردية</button><button class="btn ghost" id="wBag" type="button">💬 واتساب شنط فردية</button></div>';
+  p.innerHTML=h;
+  $('cSum').onclick=async()=>toast(await copyText(summaryText())?'📋 تم نسخ الملخص':'❌ تعذر النسخ','info');
+  $('wSum').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(summaryText()),'_blank','noopener');
+  $('cBag').onclick=async()=>toast(await copyText(bagsText())?'🛍️ تم نسخ لستة الشنط':'❌ تعذر النسخ','info');
+  $('wBag').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(bagsText()),'_blank','noopener');
 }
-
-$('btnCalculateSummary').addEventListener('click', () => {
-  calculateAndDisplaySummary();
-  toast('📊 تم فرز وتجميع كل الطلبات بنجاح!', 'info');
-});
-
-/* ---------- وقت التوزيع ---------- */
+const actions=id=>'<span><button class="ic" title="تعديل" onclick="editW(\''+esc(id)+'\')">✏️</button><button class="ic" title="حذف" onclick="delW(\''+esc(id)+'\')">🗑️</button></span>';
 function renderDeliver(){
-  const p = $('paneDeliver');
-  const all = state.items, left = all.filter(i => !i.delivered);
-  if (!all.length){
-    p.innerHTML = '<div class="card empty">📭 مفيش طلبات للتوزيع لسه.</div>';
-    return;
+  const p=$('paneDeliver'),all=state.items,left=all.filter(i=>!i.delivered);
+  if(!all.length){p.innerHTML='<div class="card empty">📭 مفيش طلبات للتوزيع لسه.</div>';return;}
+  if(!left.length){p.innerHTML='<div class="card party">🎉 عاش! كل الناس استلمت وحاسبت والأوردر اتقفل بنجاح</div>';return;}
+  let h='<div class="muted" style="text-align:center">متبقي <b style="color:var(--warning-color)">'+left.length+'</b> عمال لم يستلموا</div><div class="bar"><i style="width:'+Math.round((all.length-left.length)/all.length*100)+'%"></i></div>';
+  left.forEach(it=>{const pc=pay[it.id]||'cash';
+    h+='<div class="card wcard" data-id="'+esc(it.id)+'"><div class="name"><span>👤 '+esc(it.name)+'</span>'+actions(it.id)+'</div><div class="items">📦 '+esc(it.details)+'</div>'+
+    '<div class="pays"><button type="button" class="pill '+(pc==='cash'?'on':'')+'" data-pay="cash">💵 كاش</button><button type="button" class="pill '+(pc==='instapay'?'on':'')+'" data-pay="instapay">📱 إنستاباي</button></div>'+
+    '<button type="button" class="btn ok" style="width:100%" data-go>استلم وحاسب ✔</button></div>';});
+  p.innerHTML=h;
+  p.querySelectorAll('.wcard').forEach(card=>{
+    const id=card.dataset.id;
+    card.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{pay[id]=b.dataset.pay;card.querySelectorAll('[data-pay]').forEach(x=>x.classList.toggle('on',x===b));});
+    card.querySelector('[data-go]').onclick=ev=>{ev.currentTarget.disabled=true;const py=pay[id]||'cash';card.classList.add('fade');
+      setTimeout(()=>mutate(c=>{const it=c.items.find(x=>x.id===id);if(it){it.delivered=true;it.payment=py;it.deliveredAt=Date.now();}return c;}),200);};
+  });
+}
+function renderAll(){
+  const p=$('paneAll');
+  if(!state.items.length){p.innerHTML='<div class="card empty">📭 لا يوجد أوردرات مسجلة حتى الآن.</div>';return;}
+  p.innerHTML=state.items.map(it=>'<div class="card"><div class="name"><span>👤 '+esc(it.name)+' '+(it.delivered?'<span class="badge b-ok">✔ '+(it.payment==='instapay'?'📱 إنستاباي':'💵 كاش')+'</span>':'<span class="badge b-wait">⏳ لم يستلم</span>')+'</span>'+actions(it.id)+'</div><div class="items">📦 '+esc(it.details)+'</div></div>').join('');
+}
+
+/* ---------- Form ---------- */
+function preview(){
+  const t=$('fDet').value.trim(),el=$('preview');
+  el.innerHTML=t?smartSplit(t).map(s=>{const p=parse(s,bf());return p?'<span class="pv '+(p.bad?'bad':p.low?'low':'')+'">'+esc(line(p))+'</span>':'';}).join(''):'';
+}
+function resetForm(){editingId=null;$('fName').value='';$('fDet').value='';$('fTitle').textContent='➕ تسجيل طلب موظف';$('saveBtn').textContent='💾 حفظ الطلب';$('saveBtn').className='btn ok';$('cancelBtn').classList.add('hidden');preview();}
+window.editW=id=>{const it=state.items.find(x=>x.id===id);if(!it)return;editingId=id;$('fName').value=it.name;$('fDet').value=it.details||'';$('fTitle').textContent='✏️ تعديل طلب ('+it.name+')';$('saveBtn').textContent='💾 حفظ التعديل';$('saveBtn').className='btn warn';$('cancelBtn').classList.remove('hidden');preview();$('formCard').scrollIntoView({behavior:'smooth'});$('fDet').focus();};
+window.delW=id=>{if(!confirm('حذف هذا الطلب؟'))return;if(editingId===id)resetForm();mutate(c=>{c.items=c.items.filter(x=>x.id!==id);return c;});toast('🗑️ تم حذف الطلب','info');};
+$('fDet').addEventListener('input',preview);
+$('fName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('fDet').focus();}});
+document.querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const t=$('fDet');t.setRangeText(b.dataset.ins,t.selectionStart,t.selectionEnd,'end');t.focus();preview();});
+$('cancelBtn').onclick=resetForm;
+$('saveBtn').onclick=()=>{
+  const name=$('fName').value.trim(),details=$('fDet').value.trim();
+  if(!name)return toast('⚠️ اكتب اسم الموظف الأول','error');
+  if(!details)return toast('⚠️ اكتب تفاصيل الطلب','error');
+  if(editingId){
+    if(!state.items.some(x=>x.id===editingId)){toast('❌ الطلب ده اتحذف قبل كده','error');return resetForm();}
+    const id=editingId;mutate(c=>{c.items=c.items.map(x=>x.id===id?{...x,name,details}:x);return c;});toast('✅ تم تحديث طلب ('+name+')');
+  }else{
+    const it={id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,details,delivered:false,payment:'',createdAt:Date.now()};
+    mutate(c=>{c.items=c.items.concat([it]);return c;});toast('💾 تم حفظ ('+name+')! اكتب اللي بعده');
   }
-  if (!left.length){
-    p.innerHTML = '<div class="card party">🎉 عاش! كل الناس استلمت وحاسبت والأوردر اتقفل بنجاح</div>';
-    return;
+  resetForm();$('fName').focus();
+};
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();});
+document.querySelectorAll('.meals button').forEach(b=>b.onclick=()=>{if(meal===b.dataset.meal)return;meal=b.dataset.meal;resetForm();listen();});
+$('linkBtn').onclick=async()=>toast(await copyText(location.href.split(/[?#]/)[0]+'?id='+SID)?'🔗 تم نسخ رابط أوردرك، افتحه من أي جهاز':'❌ تعذر النسخ','info');
+
+/* ---------- Reset / archive ---------- */
+async function doReset(){
+  if(!confirm('تبدأ أوردر جديد؟\nهيتحفظ الأوردر الحالي في السجل الأول وبعدين القائمة تتفضى.'))return;
+  const m=meal,cur=state;
+  if(cur.items.length){
+    try{await Promise.race([db.collection('work_orders_archive').add({supervisorId:SID,meal:m,items:cur.items,archivedAt:firebase.firestore.FieldValue.serverTimestamp(),archivedMs:Date.now()}),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),8000))]);}
+    catch(e){console.error(e);return toast('❌ تعذر حفظ الأرشيف، تم إيقاف المسح لحماية بياناتك','error');}
   }
-  let h = '<div class="counter">متبقي ' + left.length + ' عمال لم يستلموا</div>';
-  left.forEach(it => {
-    const pc = payChoice[it.id] || 'cash';
-    h += '<div class="card wcard" data-id="' + esc(it.id) + '">' +
-      '<div class="name">' +
-        '<span>👤 ' + esc(it.name) + '</span>' +
-        '<div class="card-actions">' +
-          '<button class="btn-icon" title="تعديل هذا الطلب" onclick="loadWorkerForEdit(\'' + esc(it.id) + '\')">✏️</button>' +
-          '<button class="btn-icon del" title="حذف هذا الطلب" onclick="deleteWorker(\'' + esc(it.id) + '\')">🗑️</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="items">📦 ' + esc(it.details) + '</div>' +
-      '<div class="pays"><button type="button" class="pill ' + (pc === 'cash' ? 'on' : '') + '" data-pay="cash">💵 كاش</button>' +
-      '<button type="button" class="pill ' + (pc === 'instapay' ? 'on' : '') + '" data-pay="instapay">📱 إنستاباي</button></div>' +
-      '<button type="button" class="btn ok" style="width:100%" data-deliver>استلم وحاسب ✔</button></div>';
-  });
-  p.innerHTML = h;
-
-  p.querySelectorAll('.wcard').forEach(card => {
-    const id = card.dataset.id;
-    card.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => {
-      payChoice[id] = b.dataset.pay;
-      card.querySelectorAll('[data-pay]').forEach(x => x.classList.toggle('on', x === b));
-    });
-    card.querySelector('[data-deliver]').onclick = ev => {
-      ev.currentTarget.disabled = true;
-      const pay = payChoice[id] || 'cash';
-      card.classList.add('fade');
-      setTimeout(() => {
-        mutate(cur => {
-          const it = cur.items.find(x => x.id === id);
-          if (it){ it.delivered = true; it.payment = pay; it.deliveredAt = Date.now(); }
-          return cur;
-        });
-      }, 150);
-    };
-  });
+  resetForm();mutate(()=>({items:[]}));toast('🗑️ تم أرشفة الأوردر وبدء أوردر جديد');
 }
-
-/* ---------- تبويب كل الأوردرات مع إصلاح الـ CSS ---------- */
-function renderAllOrders(){
-  const p = $('paneAll');
-  if (!state.items.length){
-    p.innerHTML = '<div class="card empty">📭 لا يوجد أي أوردرات مسجلة حتى الآن.</div>';
-    return;
-  }
-  let h = '';
-  state.items.forEach(it => {
-    const statusBadge = it.delivered 
-      ? '<span class="badge done">✔ استلم (' + (it.payment === 'instapay' ? '📱 إنستاباي' : '💵 كاش') + ')</span>'
-      : '<span class="badge wait">⏳ لم يستلم بعد</span>';
-
-    h += '<div class="card" style="margin-bottom:10px; padding:14px;">' +
-      '<div class="name">' +
-        '<span>👤 ' + esc(it.name) + ' ' + statusBadge + '</span>' +
-        '<div class="card-actions">' +
-          '<button class="btn-icon" title="تعديل هذا الطلب" onclick="loadWorkerForEdit(\'' + esc(it.id) + '\')">✏️</button>' +
-          '<button class="btn-icon del" title="حذف هذا الطلب" onclick="deleteWorker(\'' + esc(it.id) + '\')">🗑️</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="items" style="margin-top:8px;">📦 ' + esc(it.details) + '</div>' +
-    '</div>';
-  });
-  p.innerHTML = h;
-}
-
-function loadWorkerForEdit(id){
-  const it = state.items.find(x => x.id === id);
-  if (!it) return;
-
-  editingId = id;
-  $('fName').value = it.name;
-  $('fDetails').value = it.details || '';
-
-  $('formTitle').textContent = '✏️ تعديل طلب (' + it.name + ')';
-  $('savePersonBtn').textContent = '💾 حفظ التعديل';
-  $('savePersonBtn').className = 'btn warn';
-
-  $('formCard').scrollIntoView({ behavior: 'smooth' });
-  $('fDetails').focus();
-  toast('✏️ جاري تعديل طلب: ' + it.name, 'info');
-}
-
-function deleteWorker(id){
-  if (!confirm('هل تريد حذف هذا الطلب من القائمة؟')) return;
-  if (editingId === id) resetFormToNew();
-  mutate(cur => {
-    cur.items = cur.items.filter(x => x.id !== id);
-    return cur;
-  });
-  toast('🗑️ تم حذف الطلب بنجاح', 'info');
-}
-
-function resetFormToNew(){
-  editingId = null;
-  $('fName').value = '';
-  $('fDetails').value = '';
-  $('formTitle').textContent = '➕ تسجيل طلب موظف';
-  $('savePersonBtn').textContent = '💾 حفظ الطلب';
-  $('savePersonBtn').className = 'btn ok';
-  $('fName').focus();
-}
-
-/* ---------- حفظ الطلب مع فحص الـ ID قبل التعديل ---------- */
-$('savePersonBtn').addEventListener('click', () => {
-  const name = $('fName').value.trim();
-  const details = $('fDetails').value.trim();
-
-  if (!name) return toast('⚠️ اكتب اسم الموظف الأول', 'error');
-  if (!details) return toast('⚠️ اكتب تفاصيل الطلب', 'error');
-
-  const btn = $('savePersonBtn'); 
-  btn.disabled = true;
-
+$('resetBtn').onclick=doReset;$('oldBtn').onclick=doReset;
+const sheetHtml=items=>items.map(it=>'<div class="sr"><b>'+esc(it.name)+'</b> — '+(it.delivered?'<span style="color:var(--success-color)">✔ '+(it.payment==='instapay'?'📱 إنستاباي':'💵 كاش')+'</span>':'<span style="color:var(--warning-color)">⏳ لم يستلم</span>')+'<br><span class="muted">'+esc(it.details)+'</span></div>').join('');
+$('sheetBtn').onclick=async()=>{
+  openM('mSheet');const body=$('sheetBody');body.innerHTML='<div class="empty">⏳ جاري التحميل...</div>';
+  let h='<h3 style="color:var(--primary-neon)">الأوردر الحالي</h3>'+(state.items.length?sheetHtml(state.items):'<div class="empty">لا توجد طلبات حالية</div>');
   try{
-    if (editingId){
-      const exists = state.items.some(x => x.id === editingId);
-      if (!exists){
-        toast('❌ تعذر التعديل: يبدو أن هذا الطلب تم حذفه مسبقاً', 'error');
-        resetFormToNew();
-        return;
-      }
-
-      mutate(cur => {
-        cur.items = cur.items.map(x => {
-          if (x.id === editingId){
-            return { ...x, name, details };
-          }
-          return x;
-        });
-        return cur;
-      });
-      toast('✅ تم تحديث طلب (' + name + ') بنجاح!');
-      resetFormToNew();
-    } else {
-      const newId = 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-      const newItem = {
-        id: newId,
-        name,
-        details,
-        delivered: false,
-        payment: '',
-        createdAt: Date.now()
-      };
-
-      mutate(cur => {
-        cur.items = cur.items.concat([newItem]);
-        return cur;
-      });
-
-      resetFormToNew();
-      toast('💾 تم حفظ (' + name + ')! اكتب الشخص اللي بعده.');
-    }
-  }catch(e){
-    console.error(e);
-    toast('❌ حصلت مشكلة في الحفظ', 'error');
-  }finally{
-    btn.disabled = false;
-  }
-});
-
-/* ---------- تبديل التبويبات والوجبة ---------- */
-document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { 
-  tab = b.dataset.tab; 
-  render(); 
-}));
-
-document.querySelectorAll('.meals button').forEach(b => b.addEventListener('click', () => {
-  if (meal === b.dataset.meal) return;
-  meal = b.dataset.meal; 
-  resetFormToNew();
-  isSummaryCalculated = false;
-  $('dupAlertContainer').innerHTML = '';
-  $('summaryResultsContainer').innerHTML = '<div class="card empty">اضغط على الزرار بالأعلى لفرز طلبات المطاعم والمحلات تلقائياً.</div>';
-  updateMealUI();
-  listen();
-}));
-
-/* ---------- بدء أوردر جديد محمي بمهلة 8 ثواني ---------- */
-async function executeOrderReset(){
-  if (!confirm('متأكد إنك عايز تبدأ أوردر جديد؟\nسيتم حفظ الأوردر الحالي في السجل أولاً ثم تفريغ القائمة.')) return;
-  const m = meal, cur = state;
-  if (cur.items.length){
-    try {
-      await Promise.race([
-        db.collection('work_orders_archive').add({
-          supervisorId: supervisorId,
-          meal: m, 
-          items: cur.items, 
-          archivedAt: firebase.firestore.FieldValue.serverTimestamp(), 
-          archivedMs: Date.now()
-        }),
-        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))
-      ]);
-    } catch(e){
-      console.error(e);
-      toast('❌ تعذر حفظ الأرشيف في السيرفر! تم إيقاف المسح لحماية بياناتك.', 'error');
-      return;
-    }
-  }
-  resetFormToNew();
-  isSummaryCalculated = false;
-  $('dupAlertContainer').innerHTML = '';
-  $('summaryResultsContainer').innerHTML = '<div class="card empty">اضغط على الزرار بالأعلى لفرز طلبات المطاعم والمحلات تلقائياً.</div>';
-  mutate(c => ({items:[]}));
-  toast('🗑️ تم أرشفة الأوردر وبدء جلسة جديدة بنجاح');
-}
-
-$('resetBtnBottom').addEventListener('click', executeOrderReset);
-$('btnOldOrderReset').addEventListener('click', executeOrderReset);
-
-// نسخ رابط الأوردر للمزامنة
-$('shareMyLinkBtn').addEventListener('click', async () => {
-  const u = location.origin + location.pathname + '?id=' + supervisorId;
-  toast(await copyText(u) ? '🔗 تم نسخ رابط أوردرك! افتحه من أي جهاز للمتابعة' : '❌ تعذر النسخ', 'info');
-});
-
-/* ---------- سجل 24 ساعة وحذف السجل المحمي برقم سري خفي ---------- */
-function sheetHtml(items){
-  return items.map(it => {
-    const st = it.delivered
-      ? '<span class="ok-t">✔ استلم (' + (it.payment === 'instapay' ? '📱 إنستاباي' : '💵 كاش') + ')</span>'
-      : '<span class="wait-t">⏳ لم يستلم</span>';
-    return '<div class="sheet-row"><b>' + esc(it.name) + '</b> — ' + st + '<br><span class="muted">' + esc(it.details) + '</span></div>';
-  }).join('');
-}
-
-$('sheetBtn').addEventListener('click', async () => {
-  const body = $('sheetBody');
-  body.innerHTML = '<div class="empty">⏳ جاري تحميل السجل...</div>';
-  openM('mSheet');
-  
-  let h = '<h3 style="color:var(--primary-neon); margin-bottom:8px;">الأوردر الحالي</h3>' +
-    (state.items.length ? sheetHtml(state.items) : '<div class="empty">لا توجد طلبات حالية</div>');
-  
+    const snap=await db.collection('work_orders_archive').where('supervisorId','==',SID).where('meal','==',meal).get();
+    const cut=Date.now()-864e5,rows=snap.docs.map(d=>d.data()).filter(d=>(d.archivedMs||0)>=cut).sort((a,b)=>b.archivedMs-a.archivedMs);
+    h+='<h3 style="margin-top:14px;color:var(--secondary-neon)">أوردرات آخر 24 ساعة</h3>'+(rows.length?rows.map(r=>'<div class="muted" style="margin-top:8px">'+new Date(r.archivedMs).toLocaleString('ar-EG')+'</div>'+sheetHtml(r.items||[])).join(''):'<div class="empty">لا توجد أوردرات سابقة</div>');
+  }catch(e){h+='<div class="empty muted">تعذر تحميل السجل السحابي، المعروض هو الحالي فقط</div>';}
+  body.innerHTML=h;
+};
+$('delArch').onclick=async()=>{
+  if(prompt('🔒 أدخل الرقم السري لحذف السجل نهائياً:')!=='1234')return toast('❌ الرقم السري غير صحيح','error');
+  if(!confirm('⚠️ تأكيد أخير: مسح السجل نهائياً؟'))return;
   try{
-    const snap = await db.collection('work_orders_archive')
-      .where('supervisorId', '==', supervisorId)
-      .where('meal', '==', meal)
-      .get();
-      
-    const cutoff = Date.now() - 24*60*60*1000;
-    const rows = snap.docs.map(d => ({id: d.id, ...d.data()})).filter(d => (d.archivedMs || 0) >= cutoff).sort((a,b) => b.archivedMs - a.archivedMs);
-    h += '<h3 style="margin-top:16px;color:var(--secondary-neon); margin-bottom:8px;">أوردرات سابقة في آخر 24 ساعة</h3>';
-    h += rows.length ? rows.map(r => '<div class="muted" style="margin-top:8px">' +
-      new Date(r.archivedMs).toLocaleString('ar-EG') + '</div>' + sheetHtml(r.items || [])).join('')
-      : '<div class="empty">لا توجد أوردرات سابقة</div>';
-  }catch(e){
-    h += '<div class="empty muted">عرض السجل المحلي فقط</div>';
-  }
-  body.innerHTML = h;
-});
+    const snap=await db.collection('work_orders_archive').where('supervisorId','==',SID).where('meal','==',meal).get();
+    const b=db.batch();snap.docs.forEach(d=>b.delete(d.ref));await b.commit();
+    $('sheetBody').innerHTML='<div class="empty" style="color:var(--success-color)">🗑️ تم حذف السجل.</div>';toast('✅ تم حذف السجل');
+  }catch(e){console.error(e);toast('❌ تعذر الحذف','error');}
+};
 
-$('deleteArchiveBtn').addEventListener('click', async () => {
-  const pin = prompt('🔒 أدخل الرقم السري لتأكيد حذف السجل نهائياً:');
-  if (pin !== '1234') {
-    toast('❌ الرقم السري غير صحيح! تم إلغاء الحذف.', 'error');
-    return;
-  }
-  
-  if (!confirm('⚠️ تحذير أخير: هل أنت متأكد تماماً من مسح الأرشيف والسجل نهائياً؟')) return;
-  
-  try{
-    $('deleteArchiveBtn').disabled = true;
-    const snap = await db.collection('work_orders_archive')
-      .where('supervisorId', '==', supervisorId)
-      .where('meal', '==', meal)
-      .get();
-      
-    const batch = db.batch();
-    snap.docs.forEach(doc => {
-      batch.delete(doc.ref);
-    });
-    await batch.commit();
-
-    $('sheetBody').innerHTML = '<div class="empty" style="color:var(--success-color)">🗑️ تم حذف السجل بالكامل بنجاح.</div>';
-    toast('✅ تم حذف السجل نهائياً بنجاح!');
-  }catch(e){
-    console.error(e);
-    toast('❌ تعذر حذف السجل من قاعدة البيانات', 'error');
-  }finally{
-    $('deleteArchiveBtn').disabled = false;
-  }
-});
-
-/* ---------- تشغيل البرنامج وضبط الواجهة ---------- */
-updateMealUI();
 listen();
 </script>
 </body>
