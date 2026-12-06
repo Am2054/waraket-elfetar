@@ -5,19 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f19">
 <title>رادار أوردرات الشغل</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{--bg-color:#0b0f19;--bg-secondary:#131a26;--card-bg:#1a2332;--text-color:#f3f4f6;--text-secondary:#b0b8c6;--primary-neon:#00f2fe;--secondary-neon:#4facfe;--accent-purple:#7f00ff;--danger-color:#ff4757;--success-color:#2ed573;--warning-color:#ffa502}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Cairo','Inter',sans-serif;background:var(--bg-color);color:var(--text-color);min-height:100vh;line-height:1.65;
+body{font-family:'Cairo','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;background:var(--bg-color);color:var(--text-color);min-height:100vh;line-height:1.65;
 background-image:radial-gradient(circle at 90% -5%,rgba(127,0,255,.25),transparent 40%),radial-gradient(circle at 5% 105%,rgba(0,242,254,.16),transparent 42%),linear-gradient(rgba(79,172,254,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(79,172,254,.035) 1px,transparent 1px);background-size:auto,auto,32px 32px,32px 32px;background-attachment:fixed}
 .wrap{max-width:720px;margin:0 auto;padding:0 14px calc(40px + env(safe-area-inset-bottom,0))}
 .hidden{display:none!important}
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top,0)) 0 10px;background:linear-gradient(var(--bg-color) 75%,transparent)}
-h1{font-size:1.15rem;font-weight:900;color:var(--primary-neon);text-shadow:0 0 14px rgba(0,242,254,.6)}
+h1{font-size:1rem;min-width:0;font-weight:900;color:var(--primary-neon);text-shadow:0 0 14px rgba(0,242,254,.6)}
 h2{font-size:1rem;font-weight:700}
 .hr{display:flex;gap:6px;align-items:center}
-.badge{display:inline-block;padding:2px 11px;border-radius:99px;font-weight:700;font-size:.78rem;border:1px solid}
+.badge{white-space:nowrap;display:inline-block;padding:2px 11px;border-radius:99px;font-weight:700;font-size:.78rem;border:1px solid}
 .b-ok{color:var(--success-color);border-color:var(--success-color);background:rgba(46,213,115,.1)}
 .b-wait{color:var(--warning-color);border-color:var(--warning-color);background:rgba(255,165,2,.12)}
 .meals{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg-secondary);padding:5px;border-radius:16px;border:1px solid rgba(79,172,254,.25);margin-bottom:12px}
@@ -52,7 +56,7 @@ input:focus,textarea:focus{border-color:var(--primary-neon);box-shadow:0 0 12px 
 .btn.danger{background:transparent;color:var(--danger-color);border:1px solid var(--danger-color)}
 .btn.ok{background:linear-gradient(135deg,var(--success-color),#26d0a0)}
 .btn.warn{background:linear-gradient(135deg,var(--warning-color),#ffc048)}
-.btn.sm{padding:6px 11px;font-size:.82rem}
+.btn.sm{padding:6px 11px;font-size:.82rem;white-space:nowrap}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row>.btn{flex:1 1 130px}
 .ic{background:transparent;border:0;font-size:1.05rem;cursor:pointer;padding:4px 6px;border-radius:8px}.ic:hover{background:rgba(255,255,255,.1)}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 12px}
@@ -87,7 +91,7 @@ button:focus-visible{outline:2px solid var(--primary-neon);outline-offset:2px}
 <div class="wrap">
 <header>
   <h1>📡 رادار أوردرات الشغل</h1>
-  <div class="hr"><span id="sync" class="badge b-ok">✅ متزامن</span><button class="btn ghost sm" id="linkBtn" type="button" title="انسخ رابط أوردرك لتفتحه من أي جهاز">🔗 رابطي</button></div>
+  <div class="hr"><span class="badge b-ok" title="كل بياناتك محفوظة على جهازك ولا تحتاج إنترنت">💾 على جهازك</span><button class="btn ghost sm" id="backupBtn" type="button" title="انسخ نسخة احتياطية من كل البيانات">📤 نسخة</button></div>
 </header>
 
 <div class="meals"><button data-meal="breakfast">🥪 أوردر الفطار</button><button data-meal="dinner">🍔 أوردر العشاء / الغداء</button></div>
@@ -118,11 +122,9 @@ button:focus-visible{outline:2px solid var(--primary-neon);outline-offset:2px}
 <div class="modal hidden" id="mSheet"><div class="box">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2>📜 ورقة الأوردر والسجل</h2><button class="ic" data-close type="button">✖</button></div>
   <div id="sheetBody"></div>
-  <div class="row"><button class="btn danger" id="delArch" type="button" style="flex:2">🗑️ حذف السجل نهائياً</button><button class="btn ghost" data-close type="button">إغلاق</button></div>
+  <div class="row"><button class="btn ghost" id="restoreBtn" type="button">📥 استرجاع نسخة</button><button class="btn danger" id="delArch" type="button">🗑️ حذف السجل</button><button class="btn ghost" data-close type="button">إغلاق</button></div>
 </div></div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
 /*LOGIC*/
@@ -150,9 +152,10 @@ function smartSplit(t){
   n=n.replace(/(^|[ \t])ب\u0640*[ \t]*(\d+)/gm,'$1ب$2');
   n=n.replace(/\s+[-–—]\s+/g,'\n');
   n=n.replace(/(?:^|\n|\s)و(\d+)/g,'\n$1');
-  n=n.replace(/(\d+(?:\/\d+)?)\s*([أ-يa-zA-Z])/g,'$1 $2');
+  n=n.replace(/(\d+(?:\/\d+)?)[ \t]*([أ-يa-zA-Z])/g,'$1 $2');
   n=n.replace(/[\+_\u060C\u061B;,]+/g,'\n');
   n=n.replace(/\s+و\s+/g,'\n');
+  n=n.replace(/(\S[ \t]+ب\d+(?:\.\d+)?(?:[ \t]*(?:جنيه|جنية|ج)(?=\s|$))?)[ \t]+(?=\S)/g,'$1\n');
   n=n.replace(/(?:^|\n|\s)و(كنز|كانز|شيبسي|سيبسي|فول|طعمية|طعميه|بيض|بطاطس|مسقعة|مسقعه|بتنجان|باذنجان|سجاير|عسل|معسل|فحم|فطير|جبنة|جبنه|لانشون|نسكافيه)/g,'\n$1');
   n=n.replace(/([^\d\n])\s+(\d+)/g,'$1\n$2');
   return n.split('\n').map(s=>s.trim()).filter(Boolean);
@@ -218,23 +221,19 @@ function sections(items,bf){
 }
 /*ENDLOGIC*/
 
-/* ---------- Firebase ---------- */
-firebase.initializeApp({apiKey:"AIzaSyBfOJPkWbmcJ6s29bDNysr-H0Kx-Js3Gy0",authDomain:"am--rewards.firebaseapp.com",databaseURL:"https://am--rewards-default-rtdb.firebaseio.com",projectId:"am--rewards",storageBucket:"am--rewards.firebasestorage.app",messagingSenderId:"744783579735",appId:"1:744783579735:web:45e00de9998893bbc9b112"});
-const db=firebase.firestore();
-db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
-
-let SID=null;
-try{SID=new URLSearchParams(location.search).get('id')||localStorage.getItem('radar_supervisor_id');}catch(e){}
-if(!SID)SID=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'sup_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-try{localStorage.setItem('radar_supervisor_id',SID);}catch(e){}
+/* ---------- Local storage only (no server) ---------- */
+let OLD=null;try{OLD=localStorage.getItem('radar_supervisor_id');}catch(e){}
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MEALS={breakfast:{label:'الفطار',icon:'🥪',doc:'active_breakfast'},dinner:{label:'العشاء / الغداء',icon:'🍔',doc:'active_dinner'}};
 let meal='breakfast',unsub=null,tab='cashier',state={items:[]},editingId=null;const pay={};
 const bf=()=>meal==='breakfast';
-const LS={get(m){try{return JSON.parse(localStorage.getItem('radar_'+SID+'_'+m))||{items:[]};}catch(e){return{items:[]};}},set(m,d){try{localStorage.setItem('radar_'+SID+'_'+m,JSON.stringify(d));}catch(e){}}};
-const ref=m=>db.collection('work_orders').doc(SID+'_'+MEALS[m||meal].doc);
+const LS={
+  get(m){try{let v=localStorage.getItem('radar_'+m);if(!v&&OLD)v=localStorage.getItem('radar_'+OLD+'_'+m);const o=JSON.parse(v)||{};return{items:Array.isArray(o.items)?o.items:[]};}catch(e){return{items:[]};}},
+  set(m,d){try{localStorage.setItem('radar_'+m,JSON.stringify(d));}catch(e){toast('⚠️ التخزين على الجهاز ممتلئ أو محظور','error');}}
+};
+const ARCH={get(){try{const a=JSON.parse(localStorage.getItem('radar_archive'));return Array.isArray(a)?a:[];}catch(e){return[];}},set(a){try{localStorage.setItem('radar_archive',JSON.stringify(a));}catch(e){}}};
 
 function toast(msg,kind){const t=document.createElement('div');t.className='toast '+(kind||'');t.textContent=msg;$('toasts').appendChild(t);setTimeout(()=>t.classList.add('out'),2200);setTimeout(()=>t.remove(),2700);}
 async function copyText(text){
@@ -243,21 +242,9 @@ async function copyText(text){
 }
 const openM=id=>$(id).classList.remove('hidden');
 document.querySelectorAll('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-close'))m.classList.add('hidden');});});
-function setSync(ok){const b=$('sync');b.textContent=ok?'✅ متزامن':'⚠️ محلي فقط';b.className='badge '+(ok?'b-ok':'b-wait');}
-
-function listen(){
-  if(unsub){unsub();unsub=null;}
-  state=LS.get(meal);render();
-  try{unsub=ref().onSnapshot({includeMetadataChanges:true},snap=>{
-    setSync(!snap.metadata.fromCache&&!snap.metadata.hasPendingWrites);
-    if(snap.exists&&Array.isArray(snap.data().items)){state={items:snap.data().items};LS.set(meal,state);render();}
-  },err=>{console.warn(err);setSync(false);});}catch(e){setSync(false);}
-}
-function mutate(fn){
-  state=fn(state);LS.set(meal,state);render();
-  ref().set({supervisorId:SID,items:state.items,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
-    .then(()=>setSync(true)).catch(e=>{setSync(false);console.warn(e);});
-}
+function listen(){state=LS.get(meal);render();}
+function mutate(fn){state=fn(state);LS.set(meal,state);render();}
+window.addEventListener('storage',e=>{if(e.key==='radar_'+meal){state=LS.get(meal);render();}});
 
 /* ---------- Text builders ---------- */
 function summaryText(){
@@ -354,40 +341,42 @@ $('saveBtn').onclick=()=>{
 /* ---------- Navigation ---------- */
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();});
 document.querySelectorAll('.meals button').forEach(b=>b.onclick=()=>{if(meal===b.dataset.meal)return;meal=b.dataset.meal;resetForm();listen();});
-$('linkBtn').onclick=async()=>toast(await copyText(location.href.split(/[?#]/)[0]+'?id='+SID)?'🔗 تم نسخ رابط أوردرك، افتحه من أي جهاز':'❌ تعذر النسخ','info');
 
-/* ---------- Reset / archive ---------- */
-async function doReset(){
-  if(!confirm('تبدأ أوردر جديد؟\nهيتحفظ الأوردر الحالي في السجل الأول وبعدين القائمة تتفضى.'))return;
-  const m=meal,cur=state;
-  if(cur.items.length){
-    try{await Promise.race([db.collection('work_orders_archive').add({supervisorId:SID,meal:m,items:cur.items,archivedAt:firebase.firestore.FieldValue.serverTimestamp(),archivedMs:Date.now()}),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),8000))]);}
-    catch(e){console.error(e);return toast('❌ تعذر حفظ الأرشيف، تم إيقاف المسح لحماية بياناتك','error');}
-  }
+/* ---------- Reset / archive / backup ---------- */
+function doReset(){
+  if(!confirm('تبدأ أوردر جديد؟\nهيتحفظ الأوردر الحالي في السجل وبعدين القائمة تتفضى.'))return;
+  if(state.items.length){const a=ARCH.get();a.push({meal,items:state.items,archivedMs:Date.now()});const cut=Date.now()-7*864e5;ARCH.set(a.filter(x=>x.archivedMs>=cut));}
   resetForm();mutate(()=>({items:[]}));toast('🗑️ تم أرشفة الأوردر وبدء أوردر جديد');
 }
 $('resetBtn').onclick=doReset;$('oldBtn').onclick=doReset;
 const sheetHtml=items=>items.map(it=>'<div class="sr"><b>'+esc(it.name)+'</b> — '+(it.delivered?'<span style="color:var(--success-color)">✔ '+(it.payment==='instapay'?'📱 إنستاباي':'💵 كاش')+'</span>':'<span style="color:var(--warning-color)">⏳ لم يستلم</span>')+'<br><span class="muted">'+esc(it.details)+'</span></div>').join('');
-$('sheetBtn').onclick=async()=>{
-  openM('mSheet');const body=$('sheetBody');body.innerHTML='<div class="empty">⏳ جاري التحميل...</div>';
-  let h='<h3 style="color:var(--primary-neon)">الأوردر الحالي</h3>'+(state.items.length?sheetHtml(state.items):'<div class="empty">لا توجد طلبات حالية</div>');
-  try{
-    const snap=await db.collection('work_orders_archive').where('supervisorId','==',SID).where('meal','==',meal).get();
-    const cut=Date.now()-864e5,rows=snap.docs.map(d=>d.data()).filter(d=>(d.archivedMs||0)>=cut).sort((a,b)=>b.archivedMs-a.archivedMs);
-    h+='<h3 style="margin-top:14px;color:var(--secondary-neon)">أوردرات آخر 24 ساعة</h3>'+(rows.length?rows.map(r=>'<div class="muted" style="margin-top:8px">'+new Date(r.archivedMs).toLocaleString('ar-EG')+'</div>'+sheetHtml(r.items||[])).join(''):'<div class="empty">لا توجد أوردرات سابقة</div>');
-  }catch(e){h+='<div class="empty muted">تعذر تحميل السجل السحابي، المعروض هو الحالي فقط</div>';}
-  body.innerHTML=h;
+$('sheetBtn').onclick=()=>{
+  openM('mSheet');
+  const cut=Date.now()-864e5,rows=ARCH.get().filter(x=>x.meal===meal&&x.archivedMs>=cut).sort((a,b)=>b.archivedMs-a.archivedMs);
+  $('sheetBody').innerHTML='<h3 style="color:var(--primary-neon)">الأوردر الحالي</h3>'+(state.items.length?sheetHtml(state.items):'<div class="empty">لا توجد طلبات حالية</div>')+
+    '<h3 style="margin-top:14px;color:var(--secondary-neon)">أوردرات آخر 24 ساعة</h3>'+(rows.length?rows.map(r=>'<div class="muted" style="margin-top:8px">'+new Date(r.archivedMs).toLocaleString('ar-EG')+'</div>'+sheetHtml(r.items||[])).join(''):'<div class="empty">لا توجد أوردرات سابقة</div>');
 };
-$('delArch').onclick=async()=>{
+$('delArch').onclick=()=>{
   if(prompt('🔒 أدخل الرقم السري لحذف السجل نهائياً:')!=='1234')return toast('❌ الرقم السري غير صحيح','error');
   if(!confirm('⚠️ تأكيد أخير: مسح السجل نهائياً؟'))return;
+  ARCH.set(ARCH.get().filter(x=>x.meal!==meal));$('sheetBody').innerHTML='<div class="empty" style="color:var(--success-color)">🗑️ تم حذف السجل.</div>';toast('✅ تم حذف السجل');
+};
+$('backupBtn').onclick=async()=>{
+  const data=JSON.stringify({v:1,breakfast:LS.get('breakfast'),dinner:LS.get('dinner'),archive:ARCH.get()});
+  toast(await copyText(data)?'📤 تم نسخ النسخة الاحتياطية، الصقها في واتساب أو ملاحظات':'❌ تعذر النسخ','info');
+};
+$('restoreBtn').onclick=()=>{
+  const t=prompt('الصق النسخة الاحتياطية هنا:');if(!t)return;
   try{
-    const snap=await db.collection('work_orders_archive').where('supervisorId','==',SID).where('meal','==',meal).get();
-    const b=db.batch();snap.docs.forEach(d=>b.delete(d.ref));await b.commit();
-    $('sheetBody').innerHTML='<div class="empty" style="color:var(--success-color)">🗑️ تم حذف السجل.</div>';toast('✅ تم حذف السجل');
-  }catch(e){console.error(e);toast('❌ تعذر الحذف','error');}
+    const d=JSON.parse(t);if(!d||!d.breakfast||!d.dinner)throw 0;
+    if(!confirm('هيتم استبدال كل البيانات الحالية بالنسخة دي. متأكد؟'))return;
+    LS.set('breakfast',d.breakfast);LS.set('dinner',d.dinner);ARCH.set(Array.isArray(d.archive)?d.archive:[]);
+    state=LS.get(meal);render();document.getElementById('mSheet').classList.add('hidden');toast('✅ تم استرجاع النسخة');
+  }catch(e){toast('❌ النسخة غير صالحة','error');}
 };
 
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 listen();
 </script>
 </body>
