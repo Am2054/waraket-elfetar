@@ -91,7 +91,7 @@ button:focus-visible{outline:2px solid var(--primary-neon);outline-offset:2px}
 <div class="wrap">
 <header>
   <h1>📡 رادار أوردرات الشغل</h1>
-  <div class="hr"><span class="badge b-ok" title="كل بياناتك محفوظة على جهازك ولا تحتاج إنترنت">💾 على جهازك</span><button class="btn ghost sm" id="backupBtn" type="button" title="انسخ نسخة احتياطية من كل البيانات">📤 نسخة</button></div>
+  <div class="hr"><button class="btn sm hidden" id="installBtn" type="button">📲 تثبيت التطبيق</button></div>
 </header>
 
 <div class="meals"><button data-meal="breakfast">🥪 أوردر الفطار</button><button data-meal="dinner">🍔 أوردر العشاء / الغداء</button></div>
@@ -122,7 +122,7 @@ button:focus-visible{outline:2px solid var(--primary-neon);outline-offset:2px}
 <div class="modal hidden" id="mSheet"><div class="box">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2>📜 ورقة الأوردر والسجل</h2><button class="ic" data-close type="button">✖</button></div>
   <div id="sheetBody"></div>
-  <div class="row"><button class="btn ghost" id="restoreBtn" type="button">📥 استرجاع نسخة</button><button class="btn danger" id="delArch" type="button">🗑️ حذف السجل</button><button class="btn ghost" data-close type="button">إغلاق</button></div>
+  <div class="row"><button class="btn ghost" id="backupBtn" type="button">📤 نسخة احتياطية</button><button class="btn ghost" id="restoreBtn" type="button">📥 استرجاع نسخة</button><button class="btn danger" id="delArch" type="button">🗑️ حذف السجل</button><button class="btn ghost" data-close type="button">إغلاق</button></div>
 </div></div>
 
 <script>
@@ -375,6 +375,15 @@ $('restoreBtn').onclick=()=>{
   }catch(e){toast('❌ النسخة غير صالحة','error');}
 };
 
+let dip=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!isStandalone())$('installBtn').classList.remove('hidden');});
+window.addEventListener('appinstalled',()=>{dip=null;$('installBtn').classList.add('hidden');toast('✅ تم تثبيت التطبيق');});
+let _inst=0;setTimeout(()=>{if(!_inst&&!isStandalone())$('installBtn').classList.remove('hidden');},2500);
+$('installBtn').onclick=async()=>{
+  if(dip){_inst=1;dip.prompt();try{await dip.userChoice;}catch(e){}dip=null;$('installBtn').classList.add('hidden');return;}
+  toast(/iphone|ipad|ipod/i.test(navigator.userAgent)?'اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية"':'من قايمة المتصفح (⋮) اختار "تثبيت التطبيق"','info');
+};
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 listen();
